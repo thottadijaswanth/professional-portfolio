@@ -14,9 +14,11 @@ Built with React, TypeScript, Tailwind CSS v4, Framer Motion, and GSAP, the site
 
 ## Key Features
 
-- **Colorful Section-Based Design System** — Alternating visual worlds combining Midnight Navy (`#0B1224`), Warm Ivory (`#F8F7F4`), Soft Lavender (`#F1EFFB`), Coral Cream (`#FFF7F3`), Sky White (`#F2F7FD`), and deep Indigo cinema gradients accented with Electric Blue, Violet, Teal, Amber, and Coral.
-- **Custom Cursor & Micro-interactions** — Spring-lagging custom cursor with contextual labels (`WORK`, `LIVE`, `INSPECT`, `ZOOM`, `DRAG`, `PROOF`, `COPY`) enabled strictly on fine-pointer desktop devices, plus magnetic buttons and animated navigation indicators.
-- **Scroll Choreography** — Editorial intro preloader, top scroll-progress hairline, staggered hero text reveal, subtle parallax framing, and reduced-motion support via `MotionConfig reducedMotion="user"`.
+- **Minimal Editorial Design System** — Warm off-white ground (`#F7F7F5`), near-black typography (`#171717`), muted grey secondary text (`#777777`), hairline dividers (`#E2E2DD`), a single restrained deep navy accent (`#1E3A5F`), and an understated charcoal footer (`#141413`).
+- **Typography & Spacing** — Clean `Inter` + `JetBrains Mono` hierarchy inspired by Swiss editorial layouts, generous whitespace, zero decorative clutter, and subtle transitions.
+- **Custom Cursor & Micro-interactions** — Subtle monochrome cursor ring on desktop fine-pointer devices, gentle magnetic buttons, and clean underline link transitions.
+- **Single-Row Infinite Certificates Filmstrip** — All 14 authentic certificates (upright, WebP-optimized) arranged in a single seamless circular horizontal row powered by a 60fps `requestAnimationFrame` loop with smooth mouse-wheel horizontal scrolling, pause on hover, resume on leave, touch swipe, and a minimal lightbox viewer.
+- **Structured Skills Grid** — Six organized groups (`Programming Languages`, `Frontend Development`, `Backend & Data`, `Databases`, `Tools & Platforms`, `Core Computer Science`) paired with authentic brand icons from `react-icons`.
 - **Six Distinct Project Showcases** — Bespoke layouts rather than identical cards, paired with a full-screen case-study modal & keyboard-navigable screenshot lightbox:
   - **ResumeIQ** — AI/NLP bulk resume screening & candidate ranking platform
   - **DataLens** — No-code data cleaning, statistical profiling & ML comparison workspace
@@ -24,16 +26,14 @@ Built with React, TypeScript, Tailwind CSS v4, Framer Motion, and GSAP, the site
   - **Memoir** — Private cross-platform Flutter diary with Windows Hello unlock & Google Drive sync
   - **ResumeCraft** — Split-pane structured resume builder with live A4 preview & PDF export
   - **DotLink** — Offline-first Android logic puzzle game featuring all 4 app screenshots plus a playable 5×5 mini concept demo
-- **Single-Row Infinite Certificates Filmstrip** — All 14 authentic certificates (upright, WebP-optimized) arranged in a single seamless circular horizontal row powered by a 60fps `requestAnimationFrame` physics loop with smooth mouse-wheel horizontal gliding, touch/drag swiping with inertia, subtle idle drift, Prev/Next buttons, and a full-size lightbox viewer with PDF & verification links.
-- **Authentic Brand-Icon Skills Grid** — Interactive skills showcase using genuine brand icons from `react-icons` (Simple Icons, Font Awesome & VS Code icons) organized into filterable categories (`Languages`, `Web, Mobile & APIs`, `AI, Data & Databases`, `Tools & Core CS`).
 - **Performance & Accessibility** — All imagery optimized to crisp WebP assets, lazy-loaded below the fold, semantic HTML, focus-visible rings, Open Graph metadata, and responsive layouts across desktop, tablet, and mobile viewports.
 
 ## Technology Stack
 
 - **Framework**: React 19, TypeScript, Vite 8
 - **Styling**: Tailwind CSS v4
-- **Animation**: Framer Motion, GSAP (`ScrollTrigger`)
-- **Icons**: Lucide React (+ minimal brand SVG icons)
+- **Animation**: Framer Motion
+- **Icons**: `react-icons` (Simple Icons, Font Awesome, VS Code icons) & Lucide React
 - **Asset Pipeline**: `sharp` (WebP optimization & orientation correction)
 
 ## Project Structure

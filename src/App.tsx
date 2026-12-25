@@ -1,7 +1,6 @@
 import { useCallback, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import type { ProjectItem } from './data/portfolio';
-import { Preloader } from './components/Preloader';
 import { CustomCursor } from './components/CustomCursor';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -15,12 +14,10 @@ import { Contact } from './components/Contact';
 import { ProjectModal } from './components/ProjectModal';
 
 export function App() {
-  const [ready, setReady] = useState(false);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [initialPlate, setInitialPlate] = useState(0);
   const [externalCertId, setExternalCertId] = useState<string | null>(null);
 
-  const handlePreloaderComplete = useCallback(() => setReady(true), []);
   const handleSelectProject = useCallback((project: ProjectItem, plate = 0) => {
     setInitialPlate(plate);
     setSelectedProject(project);
@@ -31,13 +28,12 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#0B1224]">
+      <div className="min-h-screen bg-[#F7F7F5] text-[#171717]">
         <CustomCursor />
-        <Preloader onComplete={handlePreloaderComplete} />
         <Navbar />
 
         <main>
-          <Hero ready={ready} />
+          <Hero />
           <About />
           <Skills />
           <Projects onSelectProject={handleSelectProject} />

@@ -1,45 +1,36 @@
 import { useRef, useState, type ReactNode, type MouseEvent } from 'react';
 
-interface MagneticButtonProps {
+interface MagneticProps {
   children: ReactNode;
   className?: string;
   strength?: number;
-  as?: 'div' | 'span';
 }
 
-export function Magnetic({
-  children,
-  className = '',
-  strength = 0.26,
-  as = 'div',
-}: MagneticButtonProps) {
+export function Magnetic({ children, className = '', strength = 0.14 }: MagneticProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
 
-  const handleMove = (e: MouseEvent<HTMLElement>) => {
+  const onMove = (e: MouseEvent<HTMLDivElement>) => {
     const el = ref.current;
     if (!el || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    const rect = el.getBoundingClientRect();
-    const dx = (e.clientX - (rect.left + rect.width / 2)) * strength;
-    const dy = (e.clientY - (rect.top + rect.height / 2)) * strength;
-    setOffset({ x: dx, y: dy });
+    const r = el.getBoundingClientRect();
+    setOffset({
+      x: (e.clientX - (r.left + r.width / 2)) * strength,
+      y: (e.clientY - (r.top + r.height / 2)) * strength,
+    });
   };
 
-  const handleLeave = () => {
-    setOffset({ x: 0, y: 0 });
-  };
-
-  const Tag = as;
+  const onLeave = () => setOffset({ x: 0, y: 0 });
 
   return (
-    <Tag
-      ref={ref as never}
-      onMouseMove={handleMove}
-      onMouseLeave={handleLeave}
+    <div
+      ref={ref}
+      onMouseMove={onMove}
+      onMouseLeave={onLeave}
       className={`inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${className}`}
       style={{ transform: `translate3d(${offset.x}px, ${offset.y}px, 0)` }}
     >
       {children}
-    </Tag>
+    </div>
   );
 }

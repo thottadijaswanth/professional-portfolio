@@ -1,8 +1,8 @@
 import { useState, useRef, type PointerEvent } from 'react';
-import { RotateCcw, CheckCircle2, Sparkles } from 'lucide-react';
+import { RotateCcw, Check } from 'lucide-react';
 
 type Coord = [number, number];
-type ColorId = 'amber' | 'teal' | 'coral' | 'indigo';
+type ColorId = 'navy' | 'slate' | 'steel' | 'stone';
 
 interface Endpoint {
   color: ColorId;
@@ -10,13 +10,12 @@ interface Endpoint {
   cells: [Coord, Coord];
 }
 
-// Guaranteed solvable 5x5 orthogonal full-coverage layout (distinct vibrant colors)
 const GRID = 5;
 const ENDPOINTS: Endpoint[] = [
-  { color: 'amber', hex: '#F59E0B', cells: [[0, 0], [3, 0]] },
-  { color: 'teal', hex: '#14B8A6', cells: [[0, 1], [3, 2]] },
-  { color: 'coral', hex: '#FF6B4A', cells: [[0, 4], [4, 2]] },
-  { color: 'indigo', hex: '#38BDF8', cells: [[1, 3], [4, 4]] },
+  { color: 'navy', hex: '#1E3A5F', cells: [[0, 0], [3, 0]] },
+  { color: 'slate', hex: '#4A6FA5', cells: [[0, 1], [3, 2]] },
+  { color: 'steel', hex: '#52524E', cells: [[0, 4], [4, 2]] },
+  { color: 'stone', hex: '#8A6D46', cells: [[1, 3], [4, 4]] },
 ];
 
 const KEY = (r: number, c: number) => `${r},${c}`;
@@ -33,10 +32,10 @@ function getEndpointAt(r: number, c: number): Endpoint | undefined {
 
 export function DotLinkBoard() {
   const [paths, setPaths] = useState<Record<ColorId, Coord[]>>({
-    amber: [],
-    teal: [],
-    coral: [],
-    indigo: [],
+    navy: [],
+    slate: [],
+    steel: [],
+    stone: [],
   });
   const [activeColor, setActiveColor] = useState<ColorId | null>(null);
   const boardRef = useRef<HTMLDivElement>(null);
@@ -59,10 +58,8 @@ export function DotLinkBoard() {
   const cellFromEvent = (e: PointerEvent<HTMLDivElement>): Coord | null => {
     const rect = boardRef.current?.getBoundingClientRect();
     if (!rect) return null;
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const col = Math.floor((x / rect.width) * GRID);
-    const row = Math.floor((y / rect.height) * GRID);
+    const col = Math.floor(((e.clientX - rect.left) / rect.width) * GRID);
+    const row = Math.floor(((e.clientY - rect.top) / rect.height) * GRID);
     if (row < 0 || row >= GRID || col < 0 || col >= GRID) return null;
     return [row, col];
   };
@@ -78,8 +75,6 @@ export function DotLinkBoard() {
       setPaths((prev) => ({ ...prev, [ep.color]: [[r, c]] }));
       return;
     }
-
-    // Resume from tail of existing path
     for (const color of Object.keys(paths) as ColorId[]) {
       const p = paths[color];
       const idx = p.findIndex(([pr, pc]) => pr === r && pc === c);
@@ -97,7 +92,6 @@ export function DotLinkBoard() {
     const cell = cellFromEvent(e);
     if (!cell) return;
     const [r, c] = cell;
-
     setPaths((prev) => {
       const current = prev[activeColor];
       if (!current.length) return prev;
@@ -105,46 +99,37 @@ export function DotLinkBoard() {
       if (last[0] === r && last[1] === c) return prev;
       if (!isAdjacent(last, cell)) return prev;
 
-      // Retrace own path
       const existingIdx = current.findIndex(([pr, pc]) => pr === r && pc === c);
       if (existingIdx !== -1) {
         return { ...prev, [activeColor]: current.slice(0, existingIdx + 1) };
       }
 
-      // Stop if already on target endpoint
       const epDef = ENDPOINTS.find((x) => x.color === activeColor)!;
       if (current.length > 1) {
         const start = current[0];
-        const isOnTarget =
+        const onTarget =
           epDef.cells.some(([er, ec]) => er === last[0] && ec === last[1]) &&
           !(last[0] === start[0] && last[1] === start[1]);
-        if (isOnTarget) return prev;
+        if (onTarget) return prev;
       }
 
-      // Block stepping on another color's endpoint
-      const hitEndpoint = getEndpointAt(r, c);
-      if (hitEndpoint && hitEndpoint.color !== activeColor) return prev;
+      const hit = getEndpointAt(r, c);
+      if (hit && hit.color !== activeColor) return prev;
 
-      // Trim any overlapping other color's non-endpoint path
       const next = { ...prev };
       for (const otherColor of Object.keys(next) as ColorId[]) {
         if (otherColor === activeColor) continue;
         const other = next[otherColor];
         const hitIdx = other.findIndex(([or, oc]) => or === r && oc === c);
-        if (hitIdx !== -1) {
-          next[otherColor] = other.slice(0, hitIdx);
-        }
+        if (hitIdx !== -1) next[otherColor] = other.slice(0, hitIdx);
       }
-
       next[activeColor] = [...current, [r, c]];
       return next;
     });
   };
 
-  const handlePointerUp = () => setActiveColor(null);
-
   const reset = () => {
-    setPaths({ amber: [], teal: [], coral: [], indigo: [] });
+    setPaths({ navy: [], slate: [], steel: [], stone: [] });
     setActiveColor(null);
   };
 
@@ -155,41 +140,35 @@ export function DotLinkBoard() {
 
   const cellColors = new Map<string, string>();
   ENDPOINTS.forEach((ep) => {
-    paths[ep.color].forEach(([r, c]) => {
-      cellColors.set(KEY(r, c), ep.hex);
-    });
+    paths[ep.color].forEach(([r, c]) => cellColors.set(KEY(r, c), ep.hex));
   });
 
   return (
-    <div className="relative flex flex-col rounded-2xl border border-[#0EA5E9]/25 bg-[#080F1E] p-5 md:p-6">
-      {/* Top label */}
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2 font-mono text-[10px] font-semibold tracking-[0.16em] text-[#38BDF8] uppercase">
-          <Sparkles className="h-3.5 w-3.5" />
-          Interactive Concept Preview
-        </div>
+    <div className="border border-[#D8D8D2] bg-[#FFFFFF] p-5 md:p-6">
+      <div className="mb-4 flex items-center justify-between">
+        <span className="font-mono text-[10px] tracking-[0.12em] text-[#777777] uppercase">
+          Interactive concept demo
+        </span>
         <button
           type="button"
           onClick={reset}
-          className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 font-mono text-[10px] tracking-[0.1em] text-slate-200 uppercase transition-colors hover:border-[#38BDF8] hover:text-white"
+          className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.1em] text-[#52524E] uppercase transition-colors hover:text-[#171717]"
         >
           <RotateCcw className="h-3 w-3" />
           Reset
         </button>
       </div>
 
-      {/* Interactive SVG/Grid Board */}
-      <div className="relative mx-auto w-full max-w-[340px]">
+      <div className="mx-auto max-w-[300px]">
         <div
           ref={boardRef}
           data-cursor="DRAG"
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onPointerCancel={handlePointerUp}
-          className="relative aspect-square w-full touch-none select-none overflow-hidden border border-[#F4F1EA]/[0.12] bg-[#07080A]"
+          onPointerUp={() => setActiveColor(null)}
+          onPointerCancel={() => setActiveColor(null)}
+          className="relative aspect-square w-full touch-none select-none overflow-hidden border border-[#D8D8D2] bg-[#F7F7F5]"
         >
-          {/* Grid cells */}
           <div
             className="grid h-full w-full"
             style={{
@@ -204,20 +183,14 @@ export function DotLinkBoard() {
               return (
                 <div
                   key={KEY(r, c)}
-                  className="border-[0.5px] border-[#F4F1EA]/[0.06] transition-colors duration-150"
-                  style={{
-                    backgroundColor: tint ? `${tint}14` : 'transparent',
-                  }}
+                  className="border-[0.5px] border-[#E2E2DD] transition-colors duration-150"
+                  style={{ backgroundColor: tint ? `${tint}14` : 'transparent' }}
                 />
               );
             })}
           </div>
 
-          {/* Connected path strokes */}
-          <svg
-            viewBox="0 0 100 100"
-            className="pointer-events-none absolute inset-0 h-full w-full"
-          >
+          <svg viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full">
             {ENDPOINTS.map((ep) => {
               const p = paths[ep.color];
               if (p.length < 2) return null;
@@ -233,42 +206,20 @@ export function DotLinkBoard() {
                   d={d}
                   fill="none"
                   stroke={ep.hex}
-                  strokeWidth="4.6"
+                  strokeWidth="4.2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   opacity={isColorComplete(ep) ? 0.95 : 0.72}
                 />
               );
             })}
-
-            {/* Endpoints */}
             {ENDPOINTS.map((ep) =>
               ep.cells.map((cell, ci) => {
                 const pt = toPercent(cell);
-                const solved = isColorComplete(ep);
                 return (
                   <g key={`${ep.color}-${ci}`}>
-                    {solved && (
-                      <circle
-                        cx={pt.x}
-                        cy={pt.y}
-                        r="7.4"
-                        fill={ep.hex}
-                        opacity="0.2"
-                      />
-                    )}
-                    <circle
-                      cx={pt.x}
-                      cy={pt.y}
-                      r="5.2"
-                      fill={ep.hex}
-                    />
-                    <circle
-                      cx={pt.x}
-                      cy={pt.y}
-                      r="1.9"
-                      fill="#07080A"
-                    />
+                    <circle cx={pt.x} cy={pt.y} r="5" fill={ep.hex} />
+                    <circle cx={pt.x} cy={pt.y} r="1.8" fill="#FFFFFF" />
                   </g>
                 );
               })
@@ -277,25 +228,20 @@ export function DotLinkBoard() {
         </div>
       </div>
 
-      {/* Status Footer */}
-      <div className="mt-4 flex items-center justify-between border-t border-[#F4F1EA]/[0.08] pt-3.5 font-mono text-[10px] tracking-[0.14em] uppercase">
-        <span className="text-[#9A9890]">
+      <div className="mt-4 flex items-center justify-between border-t border-[#E2E2DD] pt-3 font-mono text-[10px] text-[#777777]">
+        <span>
           {allSolved ? (
-            <span className="inline-flex items-center gap-1.5 text-[#68B684]">
-              <CheckCircle2 className="h-3.5 w-3.5" />
-              All Pairs Linked
+            <span className="inline-flex items-center gap-1 text-[#1E3A5F]">
+              <Check className="h-3 w-3" /> All pairs linked
             </span>
           ) : (
-            `Drag to connect matching dots`
+            'Drag to link matching pairs'
           )}
         </span>
-        <span className="text-[#D4B483] tabular-nums">
-          {completedCount} / {ENDPOINTS.length} Pairs
+        <span className="tabular-nums">
+          {completedCount} / {ENDPOINTS.length}
         </span>
       </div>
-      <p className="mt-2 text-center text-[11px] font-light text-[#66645E]">
-        Browser demo illustrating orthogonal path linking (not an app screenshot).
-      </p>
     </div>
   );
 }

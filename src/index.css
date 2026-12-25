@@ -1,23 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-navy: #0B1224;
-  --color-navy-deep: #080E1C;
-  --color-navy-soft: #131E3A;
-  --color-electric: #2563EB;
-  --color-sky: #38BDF8;
-  --color-violet: #7C3AED;
-  --color-lavender: #F1EFFB;
-  --color-coral: #FF6B4A;
-  --color-teal: #14B8A6;
-  --color-amber: #F59E0B;
-  --color-ivory: #F8F7F4;
-  --color-ink: #0F172A;
-  --color-slate-body: #475569;
+  --color-paper: #F7F7F5;
+  --color-surface: #EFEFEC;
+  --color-ink: #171717;
+  --color-body: #4A4A46;
+  --color-muted: #777777;
+  --color-rule: #E2E2DD;
+  --color-accent: #1E3A5F;
+  --color-charcoal: #141413;
 }
 
 :root {
@@ -25,19 +19,21 @@
 }
 
 html {
+  background-color: #F7F7F5;
   scroll-behavior: smooth;
   overflow-x: clip;
-  background-color: #0B1224;
 }
 
 body {
   font-family: var(--font-sans);
+  background-color: #F7F7F5;
+  color: #171717;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom cursor enabled only for fine pointers */
+/* Custom subtle cursor strictly for fine-pointer desktop devices */
 @media (hover: hover) and (pointer: fine) {
   body.custom-cursor-active,
   body.custom-cursor-active a,
@@ -47,24 +43,23 @@ body {
   }
 }
 
-/* Vibrant subtle scrollbars */
+/* Understated scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0B1224;
+  background: #F7F7F5;
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #2563EB, #7C3AED, #FF6B4A);
-  border-radius: 999px;
+  background: #C7C7C0;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #3B82F6, #8B5CF6, #FB7185);
+  background: #1E3A5F;
 }
 
 :focus-visible {
-  outline: 2px solid #38BDF8;
+  outline: 1.5px solid #1E3A5F;
   outline-offset: 3px;
 }
 
@@ -72,87 +67,32 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Animated mesh / aurora blobs */
-@keyframes floatSlow {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(26px, -22px, 0) scale(1.06);
-  }
+/* Refined link underline hover */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.editorial-link:hover::after {
+  transform: scaleX(1);
 }
 
-@keyframes floatReverse {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(-24px, 24px, 0) scale(0.95);
-  }
-}
-
-@keyframes gradientShift {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-@keyframes gentleBob {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-.animate-float-slow {
-  animation: floatSlow 12s ease-in-out infinite;
-}
-
-.animate-float-reverse {
-  animation: floatReverse 15s ease-in-out infinite;
-}
-
-.animate-gradient-text {
-  background-size: 220% 220%;
-  animation: gradientShift 7s ease-in-out infinite;
-}
-
-.animate-gentle-bob {
-  animation: gentleBob 4.5s ease-in-out infinite;
-}
-
-/* Subtle dot pattern for light sections */
-.bg-dot-light {
-  background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
-  background-size: 26px 26px;
-}
-
-/* Subtle grid pattern for dark sections */
-.bg-grid-navy {
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
-  background-size: 56px 56px;
-}
-
-/* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .animate-float-slow,
-  .animate-float-reverse,
-  .animate-gradient-text,
-  .animate-gentle-bob {
-    animation: none !important;
   }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
