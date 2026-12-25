@@ -12,10 +12,10 @@ interface Endpoint {
 
 const GRID = 5;
 const ENDPOINTS: Endpoint[] = [
-  { color: 'navy', hex: '#1E3A5F', cells: [[0, 0], [3, 0]] },
-  { color: 'slate', hex: '#4A6FA5', cells: [[0, 1], [3, 2]] },
-  { color: 'steel', hex: '#52524E', cells: [[0, 4], [4, 2]] },
-  { color: 'stone', hex: '#8A6D46', cells: [[1, 3], [4, 4]] },
+  { color: 'navy', hex: '#4A76AD', cells: [[0, 0], [3, 0]] },
+  { color: 'slate', hex: '#6E95C9', cells: [[0, 1], [3, 2]] },
+  { color: 'steel', hex: '#71717A', cells: [[0, 4], [4, 2]] },
+  { color: 'stone', hex: '#A68A64', cells: [[1, 3], [4, 4]] },
 ];
 
 const KEY = (r: number, c: number) => `${r},${c}`;
@@ -144,15 +144,15 @@ export function DotLinkBoard() {
   });
 
   return (
-    <div className="border border-[#D8D8D2] bg-[#FFFFFF] p-5 md:p-6">
+    <div className="border border-[var(--border-rule)] bg-[var(--bg-card)] p-5 md:p-6">
       <div className="mb-4 flex items-center justify-between">
-        <span className="font-mono text-[10px] tracking-[0.12em] text-[#777777] uppercase">
+        <span className="font-mono text-[10px] tracking-[0.12em] text-[var(--text-muted)] uppercase">
           Interactive concept demo
         </span>
         <button
           type="button"
           onClick={reset}
-          className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.1em] text-[#52524E] uppercase transition-colors hover:text-[#171717]"
+          className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.1em] text-[var(--text-body)] uppercase transition-colors hover:text-[var(--text-primary)]"
         >
           <RotateCcw className="h-3 w-3" />
           Reset
@@ -167,7 +167,7 @@ export function DotLinkBoard() {
           onPointerMove={handlePointerMove}
           onPointerUp={() => setActiveColor(null)}
           onPointerCancel={() => setActiveColor(null)}
-          className="relative aspect-square w-full touch-none select-none overflow-hidden border border-[#D8D8D2] bg-[#F7F7F5]"
+          className="relative aspect-square w-full touch-none select-none overflow-hidden border border-[var(--border-rule)] bg-[var(--bg-paper)]"
         >
           <div
             className="grid h-full w-full"
@@ -183,8 +183,8 @@ export function DotLinkBoard() {
               return (
                 <div
                   key={KEY(r, c)}
-                  className="border-[0.5px] border-[#E2E2DD] transition-colors duration-150"
-                  style={{ backgroundColor: tint ? `${tint}14` : 'transparent' }}
+                  className="border-[0.5px] border-[var(--border-rule)] transition-colors duration-150"
+                  style={{ backgroundColor: tint ? `${tint}1A` : 'transparent' }}
                 />
               );
             })}
@@ -219,7 +219,7 @@ export function DotLinkBoard() {
                 return (
                   <g key={`${ep.color}-${ci}`}>
                     <circle cx={pt.x} cy={pt.y} r="5" fill={ep.hex} />
-                    <circle cx={pt.x} cy={pt.y} r="1.8" fill="#FFFFFF" />
+                    <circle cx={pt.x} cy={pt.y} r="1.8" fill="var(--bg-card)" />
                   </g>
                 );
               })
@@ -228,10 +228,10 @@ export function DotLinkBoard() {
         </div>
       </div>
 
-      <div className="mt-4 flex items-center justify-between border-t border-[#E2E2DD] pt-3 font-mono text-[10px] text-[#777777]">
+      <div className="mt-4 flex items-center justify-between border-t border-[var(--border-rule)] pt-3 font-mono text-[10px] text-[var(--text-muted)]">
         <span>
           {allSolved ? (
-            <span className="inline-flex items-center gap-1 text-[#1E3A5F]">
+            <span className="inline-flex items-center gap-1 text-[var(--accent)]">
               <Check className="h-3 w-3" /> All pairs linked
             </span>
           ) : (

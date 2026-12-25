@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import type { ProjectItem } from './data/portfolio';
+import { useTheme } from './hooks/useTheme';
 import { CustomCursor } from './components/CustomCursor';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -14,6 +15,7 @@ import { Contact } from './components/Contact';
 import { ProjectModal } from './components/ProjectModal';
 
 export function App() {
+  const { theme, toggleTheme } = useTheme();
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [initialPlate, setInitialPlate] = useState(0);
   const [externalCertId, setExternalCertId] = useState<string | null>(null);
@@ -28,9 +30,9 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#F7F7F5] text-[#171717]">
+      <div className="min-h-screen bg-[var(--bg-paper)] text-[var(--text-primary)]">
         <CustomCursor />
-        <Navbar />
+        <Navbar theme={theme} onToggleTheme={toggleTheme} />
 
         <main>
           <Hero />

@@ -55,7 +55,8 @@ export function ProjectModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-[140] flex items-center justify-center bg-[#141413]/75 p-3 backdrop-blur-[2px] md:p-6"
+          className="fixed inset-0 z-[140] flex items-center justify-center p-3 backdrop-blur-[2px] md:p-6"
+          style={{ backgroundColor: 'var(--overlay-scrim)' }}
           onClick={onClose}
         >
           <motion.div
@@ -64,13 +65,15 @@ export function ProjectModal({
             exit={{ opacity: 0, y: 10 }}
             transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden border border-[#D8D8D2] bg-[#F7F7F5] text-[#171717]"
+            className="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden border border-[var(--border-strong)] bg-[var(--bg-paper)] text-[var(--text-primary)]"
           >
-            <div className="flex items-center justify-between gap-4 border-b border-[#E2E2DD] px-6 py-4">
+            <div className="flex items-center justify-between gap-4 border-b border-[var(--border-rule)] px-6 py-4">
               <div className="flex items-center gap-3">
-                <span className="font-mono text-xs text-[#777777]">{project.index}</span>
+                <span className="font-mono text-xs text-[var(--text-muted)]">
+                  {project.index}
+                </span>
                 <h3 className="text-lg font-medium tracking-[-0.02em]">{project.name}</h3>
-                <span className="hidden font-mono text-[10px] tracking-[0.1em] text-[#777777] uppercase sm:inline">
+                <span className="hidden font-mono text-[10px] tracking-[0.1em] text-[var(--text-muted)] uppercase sm:inline">
                   {project.category}
                 </span>
               </div>
@@ -79,7 +82,7 @@ export function ProjectModal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close modal"
-                className="flex h-8 w-8 items-center justify-center border border-[#E2E2DD] text-[#171717] transition-colors hover:border-[#171717]"
+                className="flex h-8 w-8 items-center justify-center border border-[var(--border-rule)] text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -88,7 +91,7 @@ export function ProjectModal({
             <div className="overflow-y-auto p-6 md:p-8">
               {project.plates.length > 0 && activePlate ? (
                 <div className="mb-8">
-                  <div className="relative border border-[#E2E2DD] bg-[#EFEFEC] p-2">
+                  <div className="relative border border-[var(--border-rule)] bg-[var(--bg-surface)] p-2">
                     <AnimatePresence mode="wait">
                       <motion.img
                         key={activePlate.src}
@@ -98,7 +101,7 @@ export function ProjectModal({
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0.4 }}
                         transition={{ duration: 0.2 }}
-                        className="aspect-[16/10] w-full bg-white object-contain"
+                        className="aspect-[16/10] w-full bg-[#FFFFFF] object-contain"
                       />
                     </AnimatePresence>
 
@@ -112,7 +115,7 @@ export function ProjectModal({
                             )
                           }
                           aria-label="Previous screenshot"
-                          className="absolute left-4 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center border border-[#D8D8D2] bg-white/95 text-[#171717] transition-colors hover:border-[#171717]"
+                          className="absolute left-4 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center border border-[var(--border-strong)] bg-[var(--bg-card)] text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
                         >
                           <ChevronLeft className="h-4 w-4" />
                         </button>
@@ -120,7 +123,7 @@ export function ProjectModal({
                           type="button"
                           onClick={() => setPlateIdx((i) => (i + 1) % project.plates.length)}
                           aria-label="Next screenshot"
-                          className="absolute right-4 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center border border-[#D8D8D2] bg-white/95 text-[#171717] transition-colors hover:border-[#171717]"
+                          className="absolute right-4 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center border border-[var(--border-strong)] bg-[var(--bg-card)] text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
                         >
                           <ChevronRight className="h-4 w-4" />
                         </button>
@@ -129,8 +132,8 @@ export function ProjectModal({
                   </div>
 
                   <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-                    <p className="text-xs text-[#52524E]">
-                      <span className="mr-2 font-mono text-[#1E3A5F]">
+                    <p className="text-xs text-[var(--text-body)]">
+                      <span className="mr-2 font-mono text-[var(--accent)]">
                         {plateIdx + 1}/{project.plates.length}
                       </span>
                       {activePlate.caption}
@@ -143,8 +146,8 @@ export function ProjectModal({
                           onClick={() => setPlateIdx(i)}
                           className={`border-b py-0.5 font-mono text-[10px] uppercase transition-colors ${
                             i === plateIdx
-                              ? 'border-[#1E3A5F] font-medium text-[#171717]'
-                              : 'border-transparent text-[#777777] hover:text-[#171717]'
+                              ? 'border-[var(--accent)] font-medium text-[var(--text-primary)]'
+                              : 'border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                           }`}
                         >
                           {plate.label}
@@ -159,47 +162,47 @@ export function ProjectModal({
                 </div>
               )}
 
-              <div className="grid grid-cols-1 gap-8 border-t border-[#E2E2DD] pt-7 lg:grid-cols-12">
+              <div className="grid grid-cols-1 gap-8 border-t border-[var(--border-rule)] pt-7 lg:grid-cols-12">
                 <div className="space-y-6 lg:col-span-7">
                   <div>
-                    <p className="font-mono text-[10px] tracking-[0.14em] text-[#777777] uppercase">
+                    <p className="font-mono text-[10px] tracking-[0.14em] text-[var(--text-muted)] uppercase">
                       Overview
                     </p>
-                    <p className="mt-2 text-sm font-light leading-relaxed text-[#171717]">
+                    <p className="mt-2 text-sm font-light leading-relaxed text-[var(--text-primary)]">
                       {project.summary}
                     </p>
                   </div>
 
                   <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                    <div className="border-t border-[#E2E2DD] pt-4">
-                      <p className="font-mono text-[10px] tracking-[0.14em] text-[#777777] uppercase">
+                    <div className="border-t border-[var(--border-rule)] pt-4">
+                      <p className="font-mono text-[10px] tracking-[0.14em] text-[var(--text-muted)] uppercase">
                         Problem
                       </p>
-                      <p className="mt-2 text-[13px] font-light leading-relaxed text-[#52524E]">
+                      <p className="mt-2 text-[13px] font-light leading-relaxed text-[var(--text-body)]">
                         {project.problem}
                       </p>
                     </div>
-                    <div className="border-t border-[#E2E2DD] pt-4">
-                      <p className="font-mono text-[10px] tracking-[0.14em] text-[#1E3A5F] uppercase">
+                    <div className="border-t border-[var(--border-rule)] pt-4">
+                      <p className="font-mono text-[10px] tracking-[0.14em] text-[var(--accent)] uppercase">
                         Approach
                       </p>
-                      <p className="mt-2 text-[13px] font-light leading-relaxed text-[#3A3A36]">
+                      <p className="mt-2 text-[13px] font-light leading-relaxed text-[var(--text-body)]">
                         {project.solution}
                       </p>
                     </div>
                   </div>
 
-                  <div className="border-t border-[#E2E2DD] pt-4">
-                    <p className="font-mono text-[10px] tracking-[0.14em] text-[#777777] uppercase">
+                  <div className="border-t border-[var(--border-rule)] pt-4">
+                    <p className="font-mono text-[10px] tracking-[0.14em] text-[var(--text-muted)] uppercase">
                       Key features
                     </p>
                     <ul className="mt-3 space-y-2">
                       {project.features.map((feat) => (
                         <li
                           key={feat}
-                          className="flex items-start gap-2.5 text-[13px] font-light leading-relaxed text-[#3A3A36]"
+                          className="flex items-start gap-2.5 text-[13px] font-light leading-relaxed text-[var(--text-body)]"
                         >
-                          <span className="mt-2 h-1 w-1 shrink-0 bg-[#1E3A5F]" />
+                          <span className="mt-2 h-1 w-1 shrink-0 bg-[var(--accent)]" />
                           <span>{feat}</span>
                         </li>
                       ))}
@@ -208,29 +211,29 @@ export function ProjectModal({
                 </div>
 
                 <div className="lg:col-span-5">
-                  <div className="border border-[#E2E2DD] bg-[#EFEFEC] p-5">
-                    <p className="font-mono text-[10px] tracking-[0.14em] text-[#777777] uppercase">
+                  <div className="border border-[var(--border-rule)] bg-[var(--bg-card)] p-5">
+                    <p className="font-mono text-[10px] tracking-[0.14em] text-[var(--text-muted)] uppercase">
                       Stack
                     </p>
                     <div className="mt-3 flex flex-wrap gap-3">
                       {project.techKeys.map((k, i) => (
                         <span
                           key={k}
-                          className="inline-flex items-center gap-1.5 text-xs text-[#3A3A36]"
+                          className="inline-flex items-center gap-1.5 text-xs text-[var(--text-body)]"
                         >
-                          <TechIcon iconKey={k} className="h-3.5 w-3.5 text-[#1E3A5F]" />
+                          <TechIcon iconKey={k} className="h-3.5 w-3.5 text-[var(--accent)]" />
                           {project.stack[i] || k}
                         </span>
                       ))}
                     </div>
 
-                    <div className="mt-6 flex flex-col gap-2.5 border-t border-[#D8D8D2] pt-5 text-xs font-medium">
+                    <div className="mt-6 flex flex-col gap-2.5 border-t border-[var(--border-rule)] pt-5 text-xs font-medium">
                       {project.liveUrl && (
                         <a
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center justify-between bg-[#1E3A5F] px-4 py-3 text-[#F7F7F5] transition-colors hover:bg-[#152A47]"
+                          className="flex items-center justify-between bg-[var(--accent)] px-4 py-3 text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-hover)]"
                         >
                           Open live demo
                           <ArrowUpRight className="h-4 w-4" />
@@ -241,7 +244,7 @@ export function ProjectModal({
                           href={project.releaseUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center justify-between border border-[#171717]/20 bg-white px-4 py-3 text-[#171717] transition-colors hover:border-[#171717]"
+                          className="flex items-center justify-between border border-[var(--border-strong)] bg-[var(--bg-paper)] px-4 py-3 text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
                         >
                           Download {project.releaseLabel || 'release'}
                           <Download className="h-4 w-4" />
@@ -252,7 +255,7 @@ export function ProjectModal({
                           href={project.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center justify-between border border-[#171717]/20 bg-white px-4 py-3 text-[#171717] transition-colors hover:border-[#171717]"
+                          className="flex items-center justify-between border border-[var(--border-strong)] bg-[var(--bg-paper)] px-4 py-3 text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
                         >
                           <span className="inline-flex items-center gap-2">
                             <GithubIcon className="h-3.5 w-3.5" />

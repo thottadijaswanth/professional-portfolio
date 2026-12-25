@@ -11,6 +11,21 @@
     <meta name="author" content="Thottadi Jaswanth" />
     <meta name="theme-color" content="#F7F7F5" />
 
+    <!-- Prevent flash of wrong theme before React mounts -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = saved === 'dark' || (!saved && prefersDark);
+          document.documentElement.classList.toggle('dark', isDark);
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', isDark ? '#111214' : '#F7F7F5');
+        } catch (e) {}
+      })();
+    </script>
+
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Thottadi Jaswanth — Software Developer" />
     <meta
@@ -33,7 +48,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#F7F7F5] text-[#171717] antialiased selection:bg-[#1E3A5F] selection:text-[#F7F7F5]">
+  <body class="bg-[var(--bg-paper)] text-[var(--text-primary)] antialiased selection:bg-[var(--accent)] selection:text-[var(--accent-fg)]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

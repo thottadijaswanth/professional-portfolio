@@ -67,7 +67,6 @@ export function Certifications({
     return width;
   }, []);
 
-  // Seamless 60fps infinite circular horizontal loop
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     measureSetWidth();
@@ -93,7 +92,6 @@ export function Certifications({
 
       const setWidth = singleSetRef.current;
       if (setWidth > 0 && trackRef.current) {
-        // Gentle idle drift; pauses on hover, drag, or modal open
         if (!reduced && !hoveredRef.current && !draggingRef.current && !modalOpenRef.current) {
           targetOffsetRef.current += 34 * dt;
         }
@@ -108,7 +106,6 @@ export function Certifications({
         const lerpFactor = draggingRef.current ? 0.35 : 1 - Math.exp(-8.5 * dt);
         offsetRef.current += (targetOffsetRef.current - offsetRef.current) * lerpFactor;
 
-        // Exact modulo wrap across middle set
         if (offsetRef.current >= setWidth * 2) {
           offsetRef.current -= setWidth;
           targetOffsetRef.current -= setWidth;
@@ -137,7 +134,6 @@ export function Certifications({
     };
   }, [measureSetWidth]);
 
-  // Smooth horizontal wheel scroll while hovering over the filmstrip
   useEffect(() => {
     const el = viewportRef.current;
     if (!el) return;
@@ -226,24 +222,24 @@ export function Certifications({
   return (
     <section
       id="certifications"
-      className="border-b border-[#E2E2DD] bg-[#EFEFEC] py-20 md:py-28"
+      className="border-b border-[var(--border-rule)] bg-[var(--bg-surface)] py-20 md:py-28"
     >
       <div className="mx-auto max-w-[1280px] px-6 md:px-10">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-[#D8D8D2] pb-6">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-rule)] pb-6">
           <div>
-            <p className="font-mono text-[11px] tracking-[0.14em] text-[#777777] uppercase">
+            <p className="font-mono text-[11px] tracking-[0.14em] text-[var(--text-muted)] uppercase">
               06 / Certificates
             </p>
-            <h2 className="mt-3 text-[clamp(1.9rem,3.4vw,2.75rem)] font-medium tracking-[-0.03em] text-[#171717]">
+            <h2 className="mt-3 text-[clamp(1.9rem,3.4vw,2.75rem)] font-medium tracking-[-0.03em] text-[var(--text-primary)]">
               Credentials &amp; awards
             </h2>
           </div>
 
           <div className="flex items-center gap-4">
-            <span className="hidden font-mono text-[11px] text-[#777777] md:inline">
+            <span className="hidden font-mono text-[11px] text-[var(--text-muted)] md:inline">
               Scroll or drag horizontally
             </span>
-            <span className="font-mono text-[11px] text-[#1E3A5F] tabular-nums">
+            <span className="font-mono text-[11px] text-[var(--accent)] tabular-nums">
               {String(activeIndex + 1).padStart(2, '0')} / {String(CARD_COUNT).padStart(2, '0')}
             </span>
             <div className="flex gap-1.5">
@@ -251,7 +247,7 @@ export function Certifications({
                 type="button"
                 onClick={() => stepByCard(-1)}
                 aria-label="Previous certificate"
-                className="flex h-8 w-8 items-center justify-center border border-[#D8D8D2] bg-[#F7F7F5] text-[#171717] transition-colors hover:border-[#171717]"
+                className="flex h-8 w-8 items-center justify-center border border-[var(--border-rule)] bg-[var(--bg-card)] text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -259,7 +255,7 @@ export function Certifications({
                 type="button"
                 onClick={() => stepByCard(1)}
                 aria-label="Next certificate"
-                className="flex h-8 w-8 items-center justify-center border border-[#D8D8D2] bg-[#F7F7F5] text-[#171717] transition-colors hover:border-[#171717]"
+                className="flex h-8 w-8 items-center justify-center border border-[var(--border-rule)] bg-[var(--bg-card)] text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -268,15 +264,21 @@ export function Certifications({
         </div>
       </div>
 
-      {/* Single-Row Infinite Horizontal Carousel (Minimal Editorial Style) */}
+      {/* Single-Row Infinite Horizontal Carousel */}
       <div className="relative">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#EFEFEC] to-transparent md:w-20"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 md:w-20"
+          style={{
+            background: 'linear-gradient(90deg, var(--bg-surface) 0%, transparent 100%)',
+          }}
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#EFEFEC] to-transparent md:w-20"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 md:w-20"
+          style={{
+            background: 'linear-gradient(270deg, var(--bg-surface) 0%, transparent 100%)',
+          }}
         />
 
         <div
@@ -312,17 +314,17 @@ export function Certifications({
                   }
                 }}
                 aria-label={`${cert.title} issued by ${cert.issuer}`}
-                className="group flex w-[275px] shrink-0 flex-col border border-[#D8D8D2] bg-[#FFFFFF] transition-colors duration-200 hover:border-[#1E3A5F] sm:w-[320px] md:w-[340px]"
+                className="group flex w-[275px] shrink-0 flex-col border border-[var(--border-rule)] bg-[var(--bg-card)] transition-colors duration-200 hover:border-[var(--accent)] sm:w-[320px] md:w-[340px]"
               >
-                <div className="border-b border-[#EFEFEC] p-2.5">
-                  <div className="aspect-[4/3] w-full overflow-hidden bg-[#F7F7F5]">
+                <div className="border-b border-[var(--border-rule)] p-2.5">
+                  <div className="aspect-[4/3] w-full overflow-hidden bg-[#FFFFFF]">
                     <img
                       src={cert.image}
                       alt={`${cert.title} certificate`}
                       loading="eager"
                       draggable={false}
                       className={`h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.025] ${
-                        cert.isPortrait ? 'object-contain bg-[#F7F7F5]' : 'object-cover object-top'
+                        cert.isPortrait ? 'object-contain bg-[#FFFFFF]' : 'object-cover object-top'
                       }`}
                     />
                   </div>
@@ -330,14 +332,14 @@ export function Certifications({
 
                 <div className="flex flex-1 flex-col justify-between p-4">
                   <div>
-                    <div className="flex items-center justify-between gap-2 font-mono text-[10px] text-[#777777]">
-                      <span className="text-[#1E3A5F]">{cert.badge}</span>
+                    <div className="flex items-center justify-between gap-2 font-mono text-[10px] text-[var(--text-muted)]">
+                      <span className="text-[var(--accent)]">{cert.badge}</span>
                       <span>{cert.date}</span>
                     </div>
-                    <h3 className="mt-2 line-clamp-2 text-[14px] font-medium leading-snug text-[#171717]">
+                    <h3 className="mt-2 line-clamp-2 text-[14px] font-medium leading-snug text-[var(--text-primary)]">
                       {cert.title}
                     </h3>
-                    <p className="mt-1 line-clamp-1 text-xs text-[#777777]">
+                    <p className="mt-1 line-clamp-1 text-xs text-[var(--text-muted)]">
                       {cert.issuer}
                     </p>
                   </div>
@@ -348,7 +350,7 @@ export function Certifications({
         </div>
       </div>
 
-      {/* Minimal Full-Size Lightbox Viewer */}
+      {/* Lightbox Viewer */}
       <AnimatePresence>
         {selected && (
           <motion.div
@@ -360,7 +362,8 @@ export function Certifications({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={() => setSelected(null)}
-            className="fixed inset-0 z-[140] flex items-center justify-center bg-[#141413]/80 p-3 backdrop-blur-[2px] md:p-6"
+            className="fixed inset-0 z-[140] flex items-center justify-center p-3 backdrop-blur-[2px] md:p-6"
+            style={{ backgroundColor: 'var(--overlay-scrim)' }}
           >
             <motion.div
               initial={{ opacity: 0, y: 14 }}
@@ -368,11 +371,11 @@ export function Certifications({
               exit={{ opacity: 0, y: 10 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden border border-[#D8D8D2] bg-[#F7F7F5] text-[#171717]"
+              className="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden border border-[var(--border-strong)] bg-[var(--bg-paper)] text-[var(--text-primary)]"
             >
-              <div className="flex items-center justify-between gap-4 border-b border-[#E2E2DD] px-5 py-4 md:px-7">
+              <div className="flex items-center justify-between gap-4 border-b border-[var(--border-rule)] px-5 py-4 md:px-7">
                 <div className="min-w-0">
-                  <p className="font-mono text-[10px] tracking-[0.12em] text-[#777777] uppercase">
+                  <p className="font-mono text-[10px] tracking-[0.12em] text-[var(--text-muted)] uppercase">
                     {selected.category} · {selected.date}
                   </p>
                   <h3 className="truncate text-base font-medium md:text-lg">
@@ -385,7 +388,7 @@ export function Certifications({
                     type="button"
                     onClick={goPrev}
                     aria-label="Previous certificate"
-                    className="flex h-8 w-8 items-center justify-center border border-[#D8D8D2] text-[#171717] hover:border-[#171717]"
+                    className="flex h-8 w-8 items-center justify-center border border-[var(--border-rule)] text-[var(--text-primary)] hover:border-[var(--accent)]"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
@@ -393,7 +396,7 @@ export function Certifications({
                     type="button"
                     onClick={goNext}
                     aria-label="Next certificate"
-                    className="flex h-8 w-8 items-center justify-center border border-[#D8D8D2] text-[#171717] hover:border-[#171717]"
+                    className="flex h-8 w-8 items-center justify-center border border-[var(--border-rule)] text-[var(--text-primary)] hover:border-[var(--accent)]"
                   >
                     <ChevronRight className="h-4 w-4" />
                   </button>
@@ -401,7 +404,7 @@ export function Certifications({
                     type="button"
                     onClick={() => setSelected(null)}
                     aria-label="Close certificate preview"
-                    className="flex h-8 w-8 items-center justify-center border border-[#D8D8D2] text-[#171717] hover:border-[#171717]"
+                    className="flex h-8 w-8 items-center justify-center border border-[var(--border-rule)] text-[var(--text-primary)] hover:border-[var(--accent)]"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -409,46 +412,48 @@ export function Certifications({
               </div>
 
               <div className="grid grid-cols-1 overflow-y-auto lg:grid-cols-12">
-                <div className="flex items-center justify-center bg-[#EFEFEC] p-4 md:p-6 lg:col-span-8">
+                <div className="flex items-center justify-center bg-[var(--bg-surface)] p-4 md:p-6 lg:col-span-8">
                   <img
                     src={selected.image}
                     alt={selected.title}
-                    className="max-h-[70vh] w-auto max-w-full border border-[#D8D8D2] bg-white object-contain"
+                    className="max-h-[70vh] w-auto max-w-full border border-[var(--border-rule)] bg-white object-contain"
                   />
                 </div>
 
-                <div className="flex flex-col justify-between border-t border-[#E2E2DD] p-6 lg:col-span-4 lg:border-l lg:border-t-0">
+                <div className="flex flex-col justify-between border-t border-[var(--border-rule)] p-6 lg:col-span-4 lg:border-l lg:border-t-0">
                   <div>
-                    <p className="font-mono text-[10px] tracking-[0.12em] text-[#1E3A5F] uppercase">
+                    <p className="font-mono text-[10px] tracking-[0.12em] text-[var(--accent)] uppercase">
                       {selected.badge}
                     </p>
-                    <p className="mt-2 text-sm font-medium text-[#171717]">
+                    <p className="mt-2 text-sm font-medium text-[var(--text-primary)]">
                       {selected.issuer}
                     </p>
-                    <p className="mt-3 text-[13px] font-light leading-relaxed text-[#52524E]">
+                    <p className="mt-3 text-[13px] font-light leading-relaxed text-[var(--text-body)]">
                       {selected.description}
                     </p>
 
-                    <dl className="mt-6 space-y-3 border-t border-[#E2E2DD] pt-4">
+                    <dl className="mt-6 space-y-3 border-t border-[var(--border-rule)] pt-4">
                       {selected.details.map((d) => (
                         <div key={d.label}>
-                          <dt className="font-mono text-[10px] tracking-[0.1em] text-[#777777] uppercase">
+                          <dt className="font-mono text-[10px] tracking-[0.1em] text-[var(--text-muted)] uppercase">
                             {d.label}
                           </dt>
-                          <dd className="mt-0.5 text-xs text-[#171717]">{d.value}</dd>
+                          <dd className="mt-0.5 text-xs text-[var(--text-primary)]">
+                            {d.value}
+                          </dd>
                         </div>
                       ))}
                     </dl>
                   </div>
 
                   {(selected.pdfUrl || selected.verifyUrl) && (
-                    <div className="mt-6 flex flex-col gap-2 border-t border-[#E2E2DD] pt-5 text-xs font-medium">
+                    <div className="mt-6 flex flex-col gap-2 border-t border-[var(--border-rule)] pt-5 text-xs font-medium">
                       {selected.pdfUrl && (
                         <a
                           href={selected.pdfUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center justify-between bg-[#1E3A5F] px-4 py-2.5 text-[#F7F7F5] transition-colors hover:bg-[#152A47]"
+                          className="flex items-center justify-between bg-[var(--accent)] px-4 py-2.5 text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-hover)]"
                         >
                           <span className="inline-flex items-center gap-2">
                             <FileText className="h-3.5 w-3.5" />
@@ -462,10 +467,10 @@ export function Certifications({
                           href={selected.verifyUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center justify-between border border-[#D8D8D2] bg-white px-4 py-2.5 text-[#171717] transition-colors hover:border-[#171717]"
+                          className="flex items-center justify-between border border-[var(--border-strong)] bg-[var(--bg-card)] px-4 py-2.5 text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
                         >
                           <span className="inline-flex items-center gap-2">
-                            <ShieldCheck className="h-3.5 w-3.5 text-[#1E3A5F]" />
+                            <ShieldCheck className="h-3.5 w-3.5 text-[var(--accent)]" />
                             Verify credential
                           </span>
                           <ArrowUpRight className="h-4 w-4" />

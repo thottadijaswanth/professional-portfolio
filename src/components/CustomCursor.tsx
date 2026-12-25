@@ -85,20 +85,16 @@ export function CustomCursor() {
           width: size,
           height: size,
           opacity: visible ? 1 : 0,
-          borderColor: hasLabel
-            ? '#1E3A5F'
-            : active
-              ? '#1E3A5F'
-              : 'rgba(23, 23, 23, 0.3)',
+          borderColor: hasLabel || active ? 'var(--accent)' : 'var(--cursor-ring)',
           backgroundColor: hasLabel
-            ? '#1E3A5F'
+            ? 'var(--accent)'
             : active
-              ? 'rgba(30, 58, 95, 0.06)'
+              ? 'var(--cursor-active-bg)'
               : 'transparent',
         }}
       >
         {hasLabel && (
-          <span className="font-mono text-[9px] font-medium tracking-[0.12em] text-[#F7F7F5] uppercase">
+          <span className="font-mono text-[9px] font-medium tracking-[0.12em] text-[var(--accent-fg)] uppercase">
             {label}
           </span>
         )}
@@ -106,7 +102,7 @@ export function CustomCursor() {
       <div
         ref={dotRef}
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[161] h-1 w-1 rounded-full bg-[#171717] transition-opacity duration-150 will-change-transform"
+        className="pointer-events-none fixed left-0 top-0 z-[161] h-1 w-1 rounded-full bg-[var(--cursor-ink)] transition-opacity duration-150 will-change-transform"
         style={{ opacity: visible && !hasLabel ? 1 : 0 }}
       />
     </>
