@@ -10,13 +10,13 @@ interface Endpoint {
   cells: [Coord, Coord];
 }
 
-// Guaranteed solvable 5x5 orthogonal full-coverage layout (distinct colors)
+// Guaranteed solvable 5x5 orthogonal full-coverage layout (distinct vibrant colors)
 const GRID = 5;
 const ENDPOINTS: Endpoint[] = [
-  { color: 'amber', hex: '#D4B483', cells: [[0, 0], [3, 0]] },
-  { color: 'teal', hex: '#5FB3A1', cells: [[0, 1], [3, 2]] },
-  { color: 'coral', hex: '#D97B6C', cells: [[0, 4], [4, 2]] },
-  { color: 'indigo', hex: '#8697E8', cells: [[1, 3], [4, 4]] },
+  { color: 'amber', hex: '#F59E0B', cells: [[0, 0], [3, 0]] },
+  { color: 'teal', hex: '#14B8A6', cells: [[0, 1], [3, 2]] },
+  { color: 'coral', hex: '#FF6B4A', cells: [[0, 4], [4, 2]] },
+  { color: 'indigo', hex: '#38BDF8', cells: [[1, 3], [4, 4]] },
 ];
 
 const KEY = (r: number, c: number) => `${r},${c}`;
@@ -161,17 +161,17 @@ export function DotLinkBoard() {
   });
 
   return (
-    <div className="relative flex flex-col border border-[#F4F1EA]/[0.12] bg-[#0B0D11] p-5 md:p-7">
+    <div className="relative flex flex-col rounded-2xl border border-[#0EA5E9]/25 bg-[#080F1E] p-5 md:p-6">
       {/* Top label */}
       <div className="mb-4 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-[#D4B483] uppercase">
+        <div className="flex items-center gap-2 font-mono text-[10px] font-semibold tracking-[0.16em] text-[#38BDF8] uppercase">
           <Sparkles className="h-3.5 w-3.5" />
           Interactive Concept Preview
         </div>
         <button
           type="button"
           onClick={reset}
-          className="inline-flex items-center gap-1.5 border border-[#F4F1EA]/15 px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] text-[#9A9890] uppercase transition-colors hover:border-[#D4B483] hover:text-[#F4F1EA]"
+          className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 font-mono text-[10px] tracking-[0.1em] text-slate-200 uppercase transition-colors hover:border-[#38BDF8] hover:text-white"
         >
           <RotateCcw className="h-3 w-3" />
           Reset

@@ -1,5 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="12" fill="#0A0B0E"/>
-  <rect x="4" y="4" width="56" height="56" rx="9" stroke="#D4B483" stroke-opacity="0.45" stroke-width="1.5"/>
-  <text x="32" y="41" text-anchor="middle" fill="#F4F1EA" font-family="Georgia, serif" font-size="28" font-style="italic" letter-spacing="-1">TJ</text>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="52%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#FF6B4A"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#g)"/>
+  <text x="32" y="42" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="29" font-style="italic" letter-spacing="-1">TJ</text>
 </svg>

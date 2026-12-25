@@ -38,20 +38,14 @@ export function CustomCursor() {
 
       const labeled = target.closest('[data-cursor]') as HTMLElement | null;
       if (labeled) {
-        const val = labeled.getAttribute('data-cursor') || '';
-        setLabel(val);
+        setLabel(labeled.getAttribute('data-cursor') || '');
         setActive(true);
         return;
       }
 
       const interactive = target.closest('a, button, input, textarea, select, [role="button"]');
-      if (interactive) {
-        setLabel('');
-        setActive(true);
-      } else {
-        setLabel('');
-        setActive(false);
-      }
+      setLabel('');
+      setActive(Boolean(interactive));
     };
 
     const onLeave = () => setVisible(false);
@@ -93,33 +87,34 @@ export function CustomCursor() {
   if (!enabled) return null;
 
   const hasLabel = label.length > 0;
-  const ringSize = hasLabel ? 78 : active ? 44 : 28;
+  const ringSize = hasLabel ? 82 : active ? 46 : 30;
 
   return (
     <>
       <div
         ref={ringRef}
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[120] flex items-center justify-center rounded-full border transition-[width,height,background-color,border-color,opacity] duration-200 ease-out will-change-transform"
+        className="pointer-events-none fixed left-0 top-0 z-[160] flex items-center justify-center rounded-full transition-[width,height,background,border-color,opacity,transform] duration-200 ease-out will-change-transform"
         style={{
           width: ringSize,
           height: ringSize,
           opacity: visible ? 1 : 0,
-          borderColor: hasLabel
-            ? 'rgba(212, 180, 131, 0.85)'
+          border: hasLabel
+            ? '1.5px solid rgba(255,255,255,0.6)'
             : active
-              ? 'rgba(212, 180, 131, 0.65)'
-              : 'rgba(244, 241, 234, 0.28)',
-          backgroundColor: hasLabel
-            ? 'rgba(212, 180, 131, 0.94)'
+              ? '2px solid #7C3AED'
+              : '1.5px solid rgba(56, 189, 248, 0.7)',
+          background: hasLabel
+            ? 'linear-gradient(135deg, #2563EB 0%, #7C3AED 55%, #FF6B4A 100%)'
             : active
-              ? 'rgba(212, 180, 131, 0.08)'
-              : 'transparent',
-          scale: pressed ? '0.88' : '1',
+              ? 'rgba(124, 58, 237, 0.14)'
+              : 'rgba(37, 99, 235, 0.05)',
+          boxShadow: hasLabel ? '0 10px 30px rgba(124, 58, 237, 0.45)' : 'none',
+          scale: pressed ? '0.86' : '1',
         }}
       >
         {hasLabel && (
-          <span className="font-mono text-[10px] font-medium tracking-[0.16em] text-[#07080A] uppercase">
+          <span className="font-mono text-[10px] font-semibold tracking-[0.14em] text-white uppercase">
             {label}
           </span>
         )}
@@ -127,8 +122,11 @@ export function CustomCursor() {
       <div
         ref={dotRef}
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[121] h-1.5 w-1.5 rounded-full bg-[#D4B483] transition-opacity duration-150 will-change-transform"
-        style={{ opacity: visible && !hasLabel ? 1 : 0 }}
+        className="pointer-events-none fixed left-0 top-0 z-[161] h-2 w-2 rounded-full transition-opacity duration-150 will-change-transform"
+        style={{
+          opacity: visible && !hasLabel ? 1 : 0,
+          background: 'linear-gradient(135deg, #38BDF8, #FF6B4A)',
+        }}
       />
     </>
   );

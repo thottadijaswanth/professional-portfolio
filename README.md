@@ -14,7 +14,7 @@ Built with React, TypeScript, Tailwind CSS v4, Framer Motion, and GSAP, the site
 
 ## Key Features
 
-- **Editorial Noir Design System** — Deep obsidian ground (`#07080A`), warm bone typography (`#F4F1EA`), restrained brushed brass accents (`#D4B483`), hairline borders, subtle film grain, and `Plus Jakarta Sans` + `Instrument Serif` + `JetBrains Mono` typography.
+- **Colorful Section-Based Design System** — Alternating visual worlds combining Midnight Navy (`#0B1224`), Warm Ivory (`#F8F7F4`), Soft Lavender (`#F1EFFB`), Coral Cream (`#FFF7F3`), Sky White (`#F2F7FD`), and deep Indigo cinema gradients accented with Electric Blue, Violet, Teal, Amber, and Coral.
 - **Custom Cursor & Micro-interactions** — Spring-lagging custom cursor with contextual labels (`WORK`, `LIVE`, `INSPECT`, `ZOOM`, `DRAG`, `PROOF`, `COPY`) enabled strictly on fine-pointer desktop devices, plus magnetic buttons and animated navigation indicators.
 - **Scroll Choreography** — Editorial intro preloader, top scroll-progress hairline, staggered hero text reveal, subtle parallax framing, and reduced-motion support via `MotionConfig reducedMotion="user"`.
 - **Six Distinct Project Showcases** — Bespoke layouts rather than identical cards, paired with a full-screen case-study modal & keyboard-navigable screenshot lightbox:
@@ -24,7 +24,8 @@ Built with React, TypeScript, Tailwind CSS v4, Framer Motion, and GSAP, the site
   - **Memoir** — Private cross-platform Flutter diary with Windows Hello unlock & Google Drive sync
   - **ResumeCraft** — Split-pane structured resume builder with live A4 preview & PDF export
   - **DotLink** — Offline-first Android logic puzzle game featuring all 4 app screenshots plus a playable 5×5 mini concept demo
-- **Filterable Certifications Archive** — All 14 authentic certificates (upright, WebP-optimized) filterable by category (`Hackathons`, `Internships`, `Certifications`, `Academic Merit`, `Other`) with a full-size lightbox viewer, credential metadata, original PDF links, and online verification links.
+- **Single-Row Infinite Certificates Filmstrip** — All 14 authentic certificates (upright, WebP-optimized) arranged in a single seamless circular horizontal row powered by a 60fps `requestAnimationFrame` physics loop with smooth mouse-wheel horizontal gliding, touch/drag swiping with inertia, subtle idle drift, Prev/Next buttons, and a full-size lightbox viewer with PDF & verification links.
+- **Authentic Brand-Icon Skills Grid** — Interactive skills showcase using genuine brand icons from `react-icons` (Simple Icons, Font Awesome & VS Code icons) organized into filterable categories (`Languages`, `Web, Mobile & APIs`, `AI, Data & Databases`, `Tools & Core CS`).
 - **Performance & Accessibility** — All imagery optimized to crisp WebP assets, lazy-loaded below the fold, semantic HTML, focus-visible rings, Open Graph metadata, and responsive layouts across desktop, tablet, and mobile viewports.
 
 ## Technology Stack

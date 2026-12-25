@@ -1,10 +1,18 @@
 import { useRef, useState } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
-import { ArrowUpRight, Download, Layers, Maximize2, Terminal } from 'lucide-react';
-import { GithubIcon } from './BrandIcons';
+import {
+  ArrowUpRight,
+  Download,
+  Layers,
+  Maximize2,
+  Rocket,
+  Terminal,
+} from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '../data/portfolio';
+import { GithubIcon } from './BrandIcons';
 import { DotLinkBoard } from './DotLinkBoard';
 import { Magnetic } from './MagneticButton';
+import { TechIcon } from './TechIcon';
 
 interface ProjectsProps {
   onSelectProject: (project: ProjectItem, initialPlate?: number) => void;
@@ -12,7 +20,24 @@ interface ProjectsProps {
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-function ProjectMetaActions({
+function ProjectTechIcons({ techKeys, accent }: { techKeys: string[]; accent: string }) {
+  return (
+    <div className="mt-5 flex flex-wrap items-center gap-2">
+      {techKeys.map((key) => (
+        <span
+          key={key}
+          className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.06] text-slate-200 transition-all hover:scale-110"
+          style={{ color: accent }}
+          title={key}
+        >
+          <TechIcon iconKey={key} className="h-4 w-4" />
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function ProjectActions({
   project,
   onSelect,
 }: {
@@ -26,7 +51,11 @@ function ProjectMetaActions({
           type="button"
           onClick={onSelect}
           data-cursor="CASE"
-          className="group inline-flex items-center gap-2 bg-[#F4F1EA] px-5 py-2.5 font-mono text-[11px] font-medium tracking-[0.12em] text-[#07080A] uppercase transition-colors hover:bg-[#D4B483]"
+          className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold text-white shadow-lg transition-all hover:brightness-110"
+          style={{
+            backgroundColor: project.accent,
+            boxShadow: `0 10px 24px ${project.accent}40`,
+          }}
         >
           <Maximize2 className="h-3.5 w-3.5" />
           Explore Project
@@ -39,7 +68,7 @@ function ProjectMetaActions({
           target="_blank"
           rel="noopener noreferrer"
           data-cursor="LIVE"
-          className="group inline-flex items-center gap-1.5 border border-[#F4F1EA]/18 px-4 py-2.5 font-mono text-[11px] tracking-[0.12em] text-[#F4F1EA] uppercase transition-colors hover:border-[#D4B483] hover:text-[#D4B483]"
+          className="group inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.06] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:border-white/50 hover:bg-white/[0.12]"
         >
           Live Demo
           <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -51,7 +80,7 @@ function ProjectMetaActions({
           href={project.releaseUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 border border-[#F4F1EA]/18 px-4 py-2.5 font-mono text-[11px] tracking-[0.12em] text-[#F4F1EA] uppercase transition-colors hover:border-[#D4B483] hover:text-[#D4B483]"
+          className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.06] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:border-white/50 hover:bg-white/[0.12]"
         >
           <Download className="h-3.5 w-3.5" />
           {project.releaseLabel || 'Release'}
@@ -63,7 +92,7 @@ function ProjectMetaActions({
           href={project.githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 border border-[#F4F1EA]/18 px-4 py-2.5 font-mono text-[11px] tracking-[0.12em] text-[#F4F1EA] uppercase transition-colors hover:border-[#D4B483] hover:text-[#D4B483]"
+          className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.06] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:border-white/50 hover:bg-white/[0.12]"
         >
           <GithubIcon className="h-3.5 w-3.5" />
           GitHub
@@ -73,7 +102,7 @@ function ProjectMetaActions({
   );
 }
 
-/* 01. ResumeIQ — Widescreen Editorial Split with Tabbed Preview */
+/* 01. ResumeIQ — Electric Blue Split with Live Tabbed Frame */
 function ResumeIQShowcase({
   project,
   onSelect,
@@ -86,97 +115,77 @@ function ResumeIQShowcase({
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 32 }}
+      initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.75, ease }}
-      className="grid grid-cols-1 gap-10 border-b border-[#F4F1EA]/[0.09] pb-20 lg:grid-cols-12 lg:items-center lg:gap-12 lg:pb-24"
+      transition={{ duration: 0.7, ease }}
+      className="grid grid-cols-1 gap-10 rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#131F3F] via-[#101A36] to-[#0D152C] p-6 md:p-10 lg:grid-cols-12 lg:items-center"
     >
-      {/* Left Narrative */}
       <div className="lg:col-span-5">
-        <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.2em] uppercase">
-          <span className="text-[#D4B483]">{project.index}</span>
-          <span className="h-[1px] w-7 bg-[#D4B483]/50" />
-          <span className="text-[#9A9890]">{project.category}</span>
-        </div>
+        <span
+          className="inline-flex items-center gap-2 rounded-full px-3.5 py-1 font-mono text-[10px] font-semibold tracking-[0.14em] uppercase"
+          style={{ color: '#93C5FD', backgroundColor: project.accentSoft }}
+        >
+          {project.index} · {project.category}
+        </span>
 
-        <h3 className="mt-4 text-4xl font-medium tracking-[-0.035em] text-[#F4F1EA] md:text-5xl">
+        <h3 className="mt-4 text-4xl font-extrabold tracking-[-0.03em] text-white md:text-5xl">
           {project.name}
         </h3>
-        <p className="mt-2 font-serif text-xl italic text-[#D4B483] md:text-2xl">
+        <p className="mt-2 font-serif text-xl italic text-[#60A5FA] md:text-2xl">
           {project.tagline}
         </p>
 
-        <p className="mt-5 text-sm font-light leading-[1.75] text-[#9A9890] md:text-[0.97rem]">
-          {project.summary}
-        </p>
-
-        <div className="mt-6 flex flex-wrap gap-1.5">
-          {project.stack.map((t) => (
-            <span
-              key={t}
-              className="border border-[#F4F1EA]/[0.1] bg-[#0D0F13] px-2.5 py-1 font-mono text-[10px] tracking-[0.06em] text-[#C8C5BD]"
-            >
-              {t}
-            </span>
-          ))}
-        </div>
-
-        <ProjectMetaActions project={project} onSelect={() => onSelect(idx)} />
+        <p className="mt-4 text-sm leading-relaxed text-slate-300">{project.summary}</p>
+        <ProjectTechIcons techKeys={project.techKeys} accent="#60A5FA" />
+        <ProjectActions project={project} onSelect={() => onSelect(idx)} />
       </div>
 
-      {/* Right Interactive Widescreen Frame */}
       <div className="lg:col-span-7">
         <div
           data-cursor="INSPECT"
           onClick={() => onSelect(idx)}
-          className="group relative overflow-hidden border border-[#F4F1EA]/[0.12] bg-[#14151B] p-2.5 md:p-3"
+          className="group overflow-hidden rounded-2xl border border-[#3B82F6]/30 bg-[#080E1C] p-2 shadow-2xl shadow-[#2563EB]/15"
         >
-          <div className="overflow-hidden border border-[#F4F1EA]/[0.06] bg-white">
+          <div className="overflow-hidden rounded-xl bg-white">
             <AnimatePresence mode="wait">
               <motion.img
                 key={plate.src}
                 src={plate.src}
-                alt={`ResumeIQ ${plate.label}`}
+                alt={`ResumeIQ — ${plate.label}`}
                 loading="lazy"
-                initial={{ opacity: 0.4, scale: 1.01 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0.4 }}
-                transition={{ duration: 0.3 }}
-                className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                initial={{ opacity: 0.45 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0.45 }}
+                transition={{ duration: 0.25 }}
+                className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
               />
             </AnimatePresence>
           </div>
         </div>
 
-        {/* Plate Switcher Bar */}
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap gap-1.5">
-            {project.plates.slice(0, 5).map((p, i) => (
-              <button
-                key={p.src}
-                type="button"
-                onClick={() => setIdx(i)}
-                className={`border px-3 py-1.5 font-mono text-[10px] tracking-[0.1em] uppercase transition-colors ${
-                  idx === i
-                    ? 'border-[#D4B483] bg-[#D4B483] text-[#07080A] font-medium'
-                    : 'border-[#F4F1EA]/12 text-[#9A9890] hover:border-[#F4F1EA]/30 hover:text-[#F4F1EA]'
-                }`}
-              >
-                {p.label}
-              </button>
-            ))}
-          </div>
-          <span className="font-mono text-[10px] text-[#66645E]">
-            {project.plates.length} Screens
-          </span>
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {project.plates.slice(0, 5).map((p, i) => (
+            <button
+              key={p.src}
+              type="button"
+              onClick={() => setIdx(i)}
+              className={`rounded-full px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] transition-all ${
+                idx === i
+                  ? 'bg-[#3B82F6] text-white'
+                  : 'border border-white/12 bg-white/[0.04] text-slate-300 hover:border-[#3B82F6]/60'
+              }`}
+            >
+              {p.label}
+            </button>
+          ))}
         </div>
       </div>
     </motion.article>
   );
 }
 
-/* 02. DataLens — Seamless Dark-on-Dark Filmstrip Showcase */
+/* 02. DataLens — Teal Full-Width Cinema Stage + Filmstrip */
 function DataLensShowcase({
   project,
   onSelect,
@@ -185,45 +194,43 @@ function DataLensShowcase({
   onSelect: (idx?: number) => void;
 }) {
   const [idx, setIdx] = useState(0);
-  const featuredPlates = project.plates.slice(0, 6);
-  const active = featuredPlates[idx];
+  const featured = project.plates.slice(0, 6);
+  const active = featured[idx];
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 32 }}
+      initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.75, ease }}
-      className="border-b border-[#F4F1EA]/[0.09] pb-20 lg:pb-24"
+      transition={{ duration: 0.7, ease }}
+      className="rounded-[2rem] border border-[#14B8A6]/25 bg-gradient-to-br from-[#0A2229] via-[#0C192A] to-[#0B1224] p-6 md:p-10"
     >
-      {/* Top Split Header */}
       <div className="mb-8 grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.2em] uppercase">
-            <span className="text-[#D4B483]">{project.index}</span>
-            <span className="h-[1px] w-7 bg-[#D4B483]/50" />
-            <span className="text-[#9A9890]">{project.category}</span>
-          </div>
-          <h3 className="mt-4 text-4xl font-medium tracking-[-0.035em] text-[#F4F1EA] md:text-6xl">
+          <span
+            className="inline-flex items-center gap-2 rounded-full px-3.5 py-1 font-mono text-[10px] font-semibold tracking-[0.14em] uppercase"
+            style={{ color: '#5EEAD4', backgroundColor: project.accentSoft }}
+          >
+            {project.index} · {project.category}
+          </span>
+          <h3 className="mt-4 text-4xl font-extrabold tracking-[-0.03em] text-white md:text-6xl">
             {project.name}
           </h3>
-          <p className="mt-2 font-serif text-xl italic text-[#D4B483] md:text-2xl">
+          <p className="mt-2 font-serif text-xl italic text-[#2DD4BF] md:text-2xl">
             {project.tagline}
           </p>
         </div>
         <div className="lg:col-span-5">
-          <p className="text-sm font-light leading-[1.75] text-[#9A9890]">
-            {project.summary}
-          </p>
-          <ProjectMetaActions project={project} onSelect={() => onSelect(idx)} />
+          <p className="text-sm leading-relaxed text-slate-300">{project.summary}</p>
+          <ProjectTechIcons techKeys={project.techKeys} accent="#2DD4BF" />
+          <ProjectActions project={project} onSelect={() => onSelect(idx)} />
         </div>
       </div>
 
-      {/* Full-Width Obsidian Stage */}
       <div
         data-cursor="ZOOM"
         onClick={() => onSelect(idx)}
-        className="group relative overflow-hidden border border-[#F4F1EA]/[0.12] bg-[#0B0D14]"
+        className="group relative overflow-hidden rounded-2xl border border-[#14B8A6]/30 bg-[#070B14] shadow-2xl shadow-[#14B8A6]/10"
       >
         <AnimatePresence mode="wait">
           <motion.img
@@ -231,39 +238,25 @@ function DataLensShowcase({
             src={active.src}
             alt={`DataLens — ${active.label}`}
             loading="lazy"
-            initial={{ opacity: 0.3 }}
+            initial={{ opacity: 0.35 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0.3 }}
-            transition={{ duration: 0.3 }}
-            className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.015] md:aspect-[16/9.2]"
+            exit={{ opacity: 0.35 }}
+            transition={{ duration: 0.25 }}
+            className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.015] md:aspect-[16/9]"
           />
         </AnimatePresence>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-[#07080A]/90 via-[#07080A]/35 to-transparent p-5 md:p-7">
-          <div>
-            <span className="font-mono text-[10px] tracking-[0.2em] text-[#D4B483] uppercase">
-              {active.label}
-            </span>
-            <p className="mt-1 max-w-xl text-xs font-light text-[#E6E3DC] md:text-sm">
-              {active.caption}
-            </p>
-          </div>
-          <span className="hidden font-mono text-[10px] text-[#9A9890] uppercase sm:inline">
-            Click to inspect all {project.plates.length} views
-          </span>
-        </div>
       </div>
 
-      {/* Horizontal Thumbnail Filmstrip */}
       <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
-        {featuredPlates.map((p, i) => (
+        {featured.map((p, i) => (
           <button
             key={p.src}
             type="button"
             onClick={() => setIdx(i)}
-            className={`group overflow-hidden border transition-all ${
+            className={`overflow-hidden rounded-xl border-2 transition-all ${
               i === idx
-                ? 'border-[#D4B483] opacity-100'
-                : 'border-[#F4F1EA]/[0.08] opacity-55 hover:opacity-90'
+                ? 'border-[#14B8A6] opacity-100'
+                : 'border-white/10 opacity-55 hover:opacity-95'
             }`}
           >
             <img
@@ -272,32 +265,14 @@ function DataLensShowcase({
               loading="lazy"
               className="aspect-[16/10] w-full object-cover object-top"
             />
-            <span
-              className={`block truncate border-t border-[#F4F1EA]/[0.06] px-2 py-1.5 font-mono text-[9px] tracking-[0.08em] uppercase ${
-                i === idx ? 'bg-[#D4B483]/15 text-[#D4B483]' : 'bg-[#0C0E12] text-[#9A9890]'
-              }`}
-            >
-              {p.label}
-            </span>
           </button>
-        ))}
-      </div>
-
-      <div className="mt-5 flex flex-wrap gap-1.5">
-        {project.stack.map((t) => (
-          <span
-            key={t}
-            className="border border-[#F4F1EA]/[0.1] bg-[#0D0F13] px-2.5 py-1 font-mono text-[10px] tracking-[0.06em] text-[#C8C5BD]"
-          >
-            {t}
-          </span>
         ))}
       </div>
     </motion.article>
   );
 }
 
-/* 03. CompileX — Browser IDE Chrome Frame */
+/* 03. CompileX — Violet Browser IDE Chrome */
 function CompileXShowcase({
   project,
   onSelect,
@@ -310,23 +285,21 @@ function CompileXShowcase({
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 32 }}
+      initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.75, ease }}
-      className="grid grid-cols-1 gap-10 border-b border-[#F4F1EA]/[0.09] pb-20 lg:grid-cols-12 lg:items-center lg:gap-12 lg:pb-24"
+      transition={{ duration: 0.7, ease }}
+      className="grid grid-cols-1 gap-10 rounded-[2rem] border border-[#8B5CF6]/25 bg-gradient-to-br from-[#1B1338] via-[#131530] to-[#0D1329] p-6 md:p-10 lg:grid-cols-12 lg:items-center"
     >
-      {/* Left: Styled IDE Window */}
       <div className="order-2 lg:order-1 lg:col-span-7">
-        <div className="overflow-hidden border border-[#F4F1EA]/[0.14] bg-[#0D1015] shadow-2xl shadow-black/40">
-          {/* Mock IDE Titlebar / Tab Switcher */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F4F1EA]/[0.1] bg-[#11151C] px-3.5 py-2.5">
+        <div className="overflow-hidden rounded-2xl border border-[#8B5CF6]/35 bg-[#0D1020] shadow-2xl shadow-[#7C3AED]/20">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#151833] px-4 py-2.5">
             <div className="flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#F4F1EA]/20" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#F4F1EA]/12" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#D4B483]/50" />
-              <span className="ml-2 inline-flex items-center gap-1.5 font-mono text-[10px] text-[#9A9890]">
-                <Terminal className="h-3 w-3 text-[#D4B483]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#FF6B4A]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#F59E0B]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#14B8A6]" />
+              <span className="ml-2 inline-flex items-center gap-1.5 font-mono text-[10px] text-slate-300">
+                <Terminal className="h-3 w-3 text-[#A78BFA]" />
                 compilex.workers.dev
               </span>
             </div>
@@ -336,10 +309,10 @@ function CompileXShowcase({
                   key={p.src}
                   type="button"
                   onClick={() => setIdx(i)}
-                  className={`px-2.5 py-1 font-mono text-[10px] tracking-[0.06em] uppercase transition-colors ${
+                  className={`rounded-md px-2.5 py-1 font-mono text-[10px] font-semibold uppercase transition-colors ${
                     idx === i
-                      ? 'bg-[#D4B483] text-[#07080A] font-medium'
-                      : 'text-[#9A9890] hover:bg-[#F4F1EA]/[0.06] hover:text-[#F4F1EA]'
+                      ? 'bg-[#8B5CF6] text-white'
+                      : 'text-slate-300 hover:bg-white/10'
                   }`}
                 >
                   {p.label}
@@ -347,84 +320,39 @@ function CompileXShowcase({
               ))}
             </div>
           </div>
-
-          <div
-            data-cursor="INSPECT"
-            onClick={() => onSelect(idx)}
-            className="group overflow-hidden bg-white"
-          >
-            <AnimatePresence mode="wait">
-              <motion.img
-                key={plate.src}
-                src={plate.src}
-                alt={`CompileX — ${plate.label}`}
-                loading="lazy"
-                initial={{ opacity: 0.4 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0.4 }}
-                transition={{ duration: 0.25 }}
-                className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-              />
-            </AnimatePresence>
+          <div data-cursor="INSPECT" onClick={() => onSelect(idx)} className="group bg-white">
+            <img
+              src={plate.src}
+              alt={`CompileX — ${plate.label}`}
+              loading="lazy"
+              className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
+            />
           </div>
         </div>
       </div>
 
-      {/* Right Narrative */}
       <div className="order-1 lg:order-2 lg:col-span-5">
-        <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.2em] uppercase">
-          <span className="text-[#D4B483]">{project.index}</span>
-          <span className="h-[1px] w-7 bg-[#D4B483]/50" />
-          <span className="text-[#9A9890]">{project.category}</span>
-        </div>
-
-        <h3 className="mt-4 text-4xl font-medium tracking-[-0.035em] text-[#F4F1EA] md:text-5xl">
+        <span
+          className="inline-flex items-center gap-2 rounded-full px-3.5 py-1 font-mono text-[10px] font-semibold tracking-[0.14em] uppercase"
+          style={{ color: '#C4B5FD', backgroundColor: project.accentSoft }}
+        >
+          {project.index} · {project.category}
+        </span>
+        <h3 className="mt-4 text-4xl font-extrabold tracking-[-0.03em] text-white md:text-5xl">
           {project.name}
         </h3>
-        <p className="mt-2 font-serif text-xl italic text-[#D4B483] md:text-2xl">
+        <p className="mt-2 font-serif text-xl italic text-[#A78BFA] md:text-2xl">
           {project.tagline}
         </p>
-
-        <p className="mt-5 text-sm font-light leading-[1.75] text-[#9A9890]">
-          {project.summary}
-        </p>
-
-        {project.supportedLanguages && (
-          <div className="mt-6 flex items-center gap-3 border-y border-[#F4F1EA]/[0.08] py-3.5">
-            <span className="font-mono text-[10px] tracking-[0.16em] text-[#66645E] uppercase">
-              Languages
-            </span>
-            <div className="flex flex-wrap gap-2">
-              {project.supportedLanguages.map((lang) => (
-                <span
-                  key={lang}
-                  className="font-mono text-xs font-medium text-[#D4B483]"
-                >
-                  {lang}
-                </span>
-              ))}
-            </div>
-          </div>
-        )}
-
-        <div className="mt-5 flex flex-wrap gap-1.5">
-          {project.stack.map((t) => (
-            <span
-              key={t}
-              className="border border-[#F4F1EA]/[0.1] bg-[#0D0F13] px-2.5 py-1 font-mono text-[10px] tracking-[0.06em] text-[#C8C5BD]"
-            >
-              {t}
-            </span>
-          ))}
-        </div>
-
-        <ProjectMetaActions project={project} onSelect={() => onSelect(idx)} />
+        <p className="mt-4 text-sm leading-relaxed text-slate-300">{project.summary}</p>
+        <ProjectTechIcons techKeys={project.techKeys} accent="#A78BFA" />
+        <ProjectActions project={project} onSelect={() => onSelect(idx)} />
       </div>
     </motion.article>
   );
 }
 
-/* 04. Memoir — Sanctuary Diptych with Subtle Opposing Parallax */
+/* 04. Memoir — Amber Sanctuary Diptych with Parallax */
 function MemoirShowcase({
   project,
   onSelect,
@@ -437,107 +365,83 @@ function MemoirShowcase({
     target: ref,
     offset: ['start end', 'end start'],
   });
-  const topY = useTransform(scrollYProgress, [0, 1], [18, -18]);
-  const bottomY = useTransform(scrollYProgress, [0, 1], [-14, 22]);
+  const topY = useTransform(scrollYProgress, [0, 1], [16, -16]);
+  const bottomY = useTransform(scrollYProgress, [0, 1], [-12, 18]);
 
   return (
     <motion.article
       ref={ref}
-      initial={{ opacity: 0, y: 32 }}
+      initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.75, ease }}
-      className="grid grid-cols-1 gap-10 border-b border-[#F4F1EA]/[0.09] pb-20 lg:grid-cols-12 lg:items-center lg:gap-12 lg:pb-24"
+      transition={{ duration: 0.7, ease }}
+      className="grid grid-cols-1 gap-10 rounded-[2rem] border border-[#F59E0B]/25 bg-gradient-to-br from-[#231B12] via-[#13192D] to-[#0B1224] p-6 md:p-10 lg:grid-cols-12 lg:items-center"
     >
-      {/* Left Narrative */}
       <div className="lg:col-span-5">
-        <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.2em] uppercase">
-          <span className="text-[#D4B483]">{project.index}</span>
-          <span className="h-[1px] w-7 bg-[#D4B483]/50" />
-          <span className="text-[#9A9890]">{project.category}</span>
-        </div>
-
-        <h3 className="mt-4 font-serif text-5xl italic tracking-[-0.015em] text-[#F4F1EA] md:text-6xl">
+        <span
+          className="inline-flex items-center gap-2 rounded-full px-3.5 py-1 font-mono text-[10px] font-semibold tracking-[0.14em] uppercase"
+          style={{ color: '#FCD34D', backgroundColor: project.accentSoft }}
+        >
+          {project.index} · {project.category}
+        </span>
+        <h3 className="mt-4 font-serif text-5xl italic text-white md:text-6xl">
           {project.name}
         </h3>
-        <p className="mt-2 font-mono text-[11px] tracking-[0.14em] text-[#D4B483] uppercase">
+        <p className="mt-2 font-mono text-xs uppercase tracking-[0.1em] text-[#FBBF24]">
           {project.tagline}
         </p>
-
-        <p className="mt-5 text-sm font-light leading-[1.78] text-[#9A9890]">
-          {project.summary}
-        </p>
-
-        <div className="mt-6 flex flex-wrap gap-1.5">
-          {project.stack.map((t) => (
-            <span
-              key={t}
-              className="border border-[#D4B483]/25 bg-[#0A1120] px-2.5 py-1 font-mono text-[10px] tracking-[0.06em] text-[#E5CFA8]"
-            >
-              {t}
-            </span>
-          ))}
-        </div>
-
-        <ProjectMetaActions project={project} onSelect={() => onSelect(0)} />
+        <p className="mt-4 text-sm leading-relaxed text-slate-300">{project.summary}</p>
+        <ProjectTechIcons techKeys={project.techKeys} accent="#FBBF24" />
+        <ProjectActions project={project} onSelect={() => onSelect(0)} />
       </div>
 
-      {/* Right Parallax Diptych */}
-      <div className="relative lg:col-span-7">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-12 sm:items-start">
-          <motion.div
-            style={{ y: topY }}
-            onClick={() => onSelect(0)}
-            data-cursor="VIEW"
-            className="group overflow-hidden border border-[#D4B483]/22 bg-[#070D1B] p-1.5 sm:col-span-8"
-          >
-            <img
-              src={project.plates[0].src}
-              alt="Memoir — Home Sanctuary"
-              loading="lazy"
-              className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-            />
-          </motion.div>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-12 sm:items-start lg:col-span-7">
+        <motion.div
+          style={{ y: topY }}
+          onClick={() => onSelect(0)}
+          data-cursor="VIEW"
+          className="group overflow-hidden rounded-2xl border border-[#F59E0B]/30 bg-[#070D1B] p-1.5 shadow-xl sm:col-span-8"
+        >
+          <img
+            src={project.plates[0].src}
+            alt="Memoir — Home"
+            loading="lazy"
+            className="aspect-[16/10] w-full rounded-xl object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+          />
+        </motion.div>
 
-          <motion.div
-            style={{ y: bottomY }}
-            onClick={() => onSelect(2)}
-            data-cursor="VAULT"
-            className="group overflow-hidden border border-[#F4F1EA]/[0.12] bg-[#070D1B] p-1.5 sm:col-span-4 sm:mt-16"
-          >
-            <img
-              src={project.plates[2].src}
-              alt="Memoir — Windows Hello Biometric Unlock"
-              loading="lazy"
-              className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] sm:aspect-[4/4]"
-            />
-            <p className="mt-1.5 px-1 pb-0.5 font-mono text-[9px] tracking-[0.12em] text-[#9A9890] uppercase">
-              Windows Hello Lock
-            </p>
-          </motion.div>
-        </div>
+        <motion.div
+          style={{ y: bottomY }}
+          onClick={() => onSelect(2)}
+          data-cursor="VAULT"
+          className="group overflow-hidden rounded-2xl border border-white/15 bg-[#070D1B] p-1.5 shadow-xl sm:col-span-4 sm:mt-14"
+        >
+          <img
+            src={project.plates[2].src}
+            alt="Memoir — Windows Hello Unlock"
+            loading="lazy"
+            className="aspect-square w-full rounded-xl object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+          />
+        </motion.div>
+
         <div
           onClick={() => onSelect(1)}
           data-cursor="EDITOR"
-          className="group mt-4 hidden overflow-hidden border border-[#F4F1EA]/[0.1] bg-[#070D1B] p-1.5 sm:ml-auto sm:block sm:w-[72%]"
+          className="group hidden overflow-hidden rounded-2xl border border-white/15 bg-[#070D1B] p-1.5 shadow-xl sm:col-span-9 sm:col-start-4 sm:block"
         >
           <img
             src={project.plates[1].src}
-            alt="Memoir — Journal Writing Workspace"
+            alt="Memoir — Journal Editor"
             loading="lazy"
-            className="aspect-[16/8.2] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+            className="aspect-[16/8] w-full rounded-xl object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
           />
-          <p className="mt-1.5 flex items-center justify-between px-1 pb-0.5 font-mono text-[9px] tracking-[0.12em] text-[#9A9890] uppercase">
-            <span>Distraction-free Journal Editor</span>
-            <span className="text-[#D4B483]">{project.plates.length} Views →</span>
-          </p>
         </div>
       </div>
     </motion.article>
   );
 }
 
-/* 05. ResumeCraft — High-Contrast Paper Frame */
+/* 05. ResumeCraft — Crisp White & Coral Contrast Studio */
 function ResumeCraftShowcase({
   project,
   onSelect,
@@ -549,36 +453,29 @@ function ResumeCraftShowcase({
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 32 }}
+      initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.75, ease }}
-      className="grid grid-cols-1 gap-10 border-b border-[#F4F1EA]/[0.09] pb-20 lg:grid-cols-12 lg:items-center lg:gap-12 lg:pb-24"
+      transition={{ duration: 0.7, ease }}
+      className="grid grid-cols-1 gap-10 rounded-[2rem] border border-[#FF6B4A]/25 bg-gradient-to-br from-[#2B1722] via-[#171832] to-[#0D1328] p-6 md:p-10 lg:grid-cols-12 lg:items-center"
     >
       <div className="order-2 lg:order-1 lg:col-span-7">
         <div
           onClick={() => onSelect(idx)}
           data-cursor="INSPECT"
-          className="group relative bg-[#EAE7E0] p-4 transition-colors md:p-6"
+          className="group rounded-2xl bg-[#FAF8F5] p-4 shadow-2xl md:p-5"
         >
-          <div className="overflow-hidden border border-black/10 shadow-[0_20px_50px_rgba(0,0,0,0.22)]">
-            <AnimatePresence mode="wait">
-              <motion.img
-                key={project.plates[idx].src}
-                src={project.plates[idx].src}
-                alt={`ResumeCraft — ${project.plates[idx].label}`}
-                loading="lazy"
-                initial={{ opacity: 0.45 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0.45 }}
-                transition={{ duration: 0.25 }}
-                className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.015]"
-              />
-            </AnimatePresence>
+          <div className="overflow-hidden rounded-xl border border-slate-200 shadow-lg">
+            <img
+              src={project.plates[idx].src}
+              alt={`ResumeCraft — ${project.plates[idx].label}`}
+              loading="lazy"
+              className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.015]"
+            />
           </div>
-          <div className="mt-4 flex items-center justify-between">
-            <span className="font-mono text-[10px] tracking-[0.14em] text-[#3A3833] uppercase">
-              Split-pane editor · Live A4 Print Engine
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-600">
+              Live A4 Print Preview Engine
             </span>
             <div className="flex gap-1.5">
               {project.plates.map((p, i) => (
@@ -589,10 +486,10 @@ function ResumeCraftShowcase({
                     e.stopPropagation();
                     setIdx(i);
                   }}
-                  className={`border px-2.5 py-1 font-mono text-[10px] tracking-[0.08em] uppercase transition-colors ${
+                  className={`rounded-full px-3 py-1 font-mono text-[10px] font-semibold uppercase ${
                     idx === i
-                      ? 'border-[#111] bg-[#111] text-[#F4F1EA]'
-                      : 'border-black/20 text-[#3A3833] hover:border-black/50'
+                      ? 'bg-[#FF6B4A] text-white'
+                      : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
                   }`}
                 >
                   {p.label}
@@ -604,41 +501,27 @@ function ResumeCraftShowcase({
       </div>
 
       <div className="order-1 lg:order-2 lg:col-span-5">
-        <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.2em] uppercase">
-          <span className="text-[#D4B483]">{project.index}</span>
-          <span className="h-[1px] w-7 bg-[#D4B483]/50" />
-          <span className="text-[#9A9890]">{project.category}</span>
-        </div>
-
-        <h3 className="mt-4 text-4xl font-medium tracking-[-0.035em] text-[#F4F1EA] md:text-5xl">
+        <span
+          className="inline-flex items-center gap-2 rounded-full px-3.5 py-1 font-mono text-[10px] font-semibold tracking-[0.14em] uppercase"
+          style={{ color: '#FCA5A5', backgroundColor: project.accentSoft }}
+        >
+          {project.index} · {project.category}
+        </span>
+        <h3 className="mt-4 text-4xl font-extrabold tracking-[-0.03em] text-white md:text-5xl">
           {project.name}
         </h3>
-        <p className="mt-2 font-serif text-xl italic text-[#D4B483] md:text-2xl">
+        <p className="mt-2 font-serif text-xl italic text-[#FF8C73] md:text-2xl">
           {project.tagline}
         </p>
-
-        <p className="mt-5 text-sm font-light leading-[1.75] text-[#9A9890]">
-          {project.summary}
-        </p>
-
-        <div className="mt-6 flex flex-wrap gap-1.5">
-          {project.stack.map((t) => (
-            <span
-              key={t}
-              className="border border-[#F4F1EA]/[0.1] bg-[#0D0F13] px-2.5 py-1 font-mono text-[10px] tracking-[0.06em] text-[#C8C5BD]"
-            >
-              {t}
-            </span>
-          ))}
-        </div>
-
-        <ProjectMetaActions project={project} onSelect={() => onSelect(idx)} />
+        <p className="mt-4 text-sm leading-relaxed text-slate-300">{project.summary}</p>
+        <ProjectTechIcons techKeys={project.techKeys} accent="#FF8C73" />
+        <ProjectActions project={project} onSelect={() => onSelect(idx)} />
       </div>
     </motion.article>
   );
 }
 
-/* 06. DotLink — Real Mobile Screenshots + Optional Playable Concept Toggle */
+/* 06. DotLink — Sky-Blue Real Android Screens + Playable Demo Toggle */
 function DotLinkShowcase({
   project,
   onSelect,
@@ -650,93 +533,76 @@ function DotLinkShowcase({
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 32 }}
+      initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.75, ease }}
-      className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12"
+      transition={{ duration: 0.7, ease }}
+      className="grid grid-cols-1 gap-10 rounded-[2rem] border border-[#0EA5E9]/25 bg-gradient-to-br from-[#0B233D] via-[#0E1930] to-[#0B1224] p-6 md:p-10 lg:grid-cols-12 lg:items-center"
     >
       <div className="lg:col-span-5">
-        <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] tracking-[0.2em] uppercase">
-          <span className="text-[#D4B483]">{project.index}</span>
-          <span className="h-[1px] w-7 bg-[#D4B483]/50" />
-          <span className="text-[#9A9890]">{project.category}</span>
+        <div className="flex flex-wrap items-center gap-2">
+          <span
+            className="inline-flex items-center gap-2 rounded-full px-3.5 py-1 font-mono text-[10px] font-semibold tracking-[0.14em] uppercase"
+            style={{ color: '#7DD3FC', backgroundColor: project.accentSoft }}
+          >
+            {project.index} · {project.category}
+          </span>
           {project.status && (
-            <span className="border border-[#D4B483]/35 bg-[#D4B483]/[0.08] px-2 py-0.5 text-[9px] text-[#D4B483]">
+            <span className="rounded-full bg-[#10B981]/20 px-3 py-1 font-mono text-[10px] font-semibold uppercase text-[#6EE7B7]">
               {project.status}
             </span>
           )}
         </div>
-
-        <h3 className="mt-4 text-4xl font-medium tracking-[-0.035em] text-[#F4F1EA] md:text-5xl">
+        <h3 className="mt-4 text-4xl font-extrabold tracking-[-0.03em] text-white md:text-5xl">
           {project.name}
         </h3>
-        <p className="mt-2 font-serif text-xl italic text-[#D4B483] md:text-2xl">
+        <p className="mt-2 font-serif text-xl italic text-[#38BDF8] md:text-2xl">
           {project.tagline}
         </p>
-
-        <p className="mt-5 text-sm font-light leading-[1.75] text-[#9A9890]">
-          {project.summary}
-        </p>
+        <p className="mt-4 text-sm leading-relaxed text-slate-300">{project.summary}</p>
 
         {project.highlights && (
-          <div className="mt-6 grid grid-cols-2 gap-px bg-[#F4F1EA]/[0.09] p-[1px]">
+          <div className="mt-5 grid grid-cols-2 gap-2">
             {project.highlights.map((h) => (
               <div
                 key={h}
-                className="flex items-center gap-2 bg-[#0D0F13] px-3.5 py-2.5 font-mono text-[11px] text-[#E6E3DC]"
+                className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] px-3 py-2 font-mono text-[11px] text-slate-200"
               >
-                <Layers className="h-3.5 w-3.5 shrink-0 text-[#D4B483]" />
+                <Layers className="h-3.5 w-3.5 shrink-0 text-[#38BDF8]" />
                 {h}
               </div>
             ))}
           </div>
         )}
 
-        <div className="mt-6 flex flex-wrap gap-1.5">
-          {project.stack.map((t) => (
-            <span
-              key={t}
-              className="border border-[#F4F1EA]/[0.1] bg-[#0D0F13] px-2.5 py-1 font-mono text-[10px] tracking-[0.06em] text-[#C8C5BD]"
-            >
-              {t}
-            </span>
-          ))}
-        </div>
-
-        <ProjectMetaActions project={project} onSelect={() => onSelect(0)} />
+        <ProjectTechIcons techKeys={project.techKeys} accent="#38BDF8" />
+        <ProjectActions project={project} onSelect={() => onSelect(0)} />
       </div>
 
       <div className="lg:col-span-7">
-        {/* Toggle between Real Android Screens & Interactive Demo */}
-        <div className="mb-3 flex items-center justify-between gap-3">
-          <div className="flex gap-1.5">
-            <button
-              type="button"
-              onClick={() => setMode('screens')}
-              className={`border px-3 py-1.5 font-mono text-[10px] tracking-[0.1em] uppercase transition-colors ${
-                mode === 'screens'
-                  ? 'border-[#D4B483] bg-[#D4B483] font-medium text-[#07080A]'
-                  : 'border-[#F4F1EA]/12 text-[#9A9890] hover:border-[#F4F1EA]/30 hover:text-[#F4F1EA]'
-              }`}
-            >
-              App Screens ({project.plates.length})
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode('demo')}
-              className={`border px-3 py-1.5 font-mono text-[10px] tracking-[0.1em] uppercase transition-colors ${
-                mode === 'demo'
-                  ? 'border-[#D4B483] bg-[#D4B483] font-medium text-[#07080A]'
-                  : 'border-[#F4F1EA]/12 text-[#9A9890] hover:border-[#F4F1EA]/30 hover:text-[#F4F1EA]'
-              }`}
-            >
-              Try Mini Demo
-            </button>
-          </div>
-          <span className="hidden font-mono text-[10px] tracking-[0.12em] text-[#66645E] uppercase sm:inline">
-            Android · Flutter CustomPainter
-          </span>
+        <div className="mb-3 flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => setMode('screens')}
+            className={`rounded-full px-4 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] transition-all ${
+              mode === 'screens'
+                ? 'bg-[#0EA5E9] text-white shadow-md shadow-[#0EA5E9]/30'
+                : 'border border-white/15 bg-white/[0.05] text-slate-300 hover:border-[#0EA5E9]'
+            }`}
+          >
+            App Screens ({project.plates.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => setMode('demo')}
+            className={`rounded-full px-4 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] transition-all ${
+              mode === 'demo'
+                ? 'bg-[#10B981] text-white shadow-md shadow-[#10B981]/30'
+                : 'border border-white/15 bg-white/[0.05] text-slate-300 hover:border-[#10B981]'
+            }`}
+          >
+            Try Mini Demo
+          </button>
         </div>
 
         <AnimatePresence mode="wait">
@@ -746,8 +612,7 @@ function DotLinkShowcase({
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.28 }}
-              className="grid grid-cols-2 gap-3 border border-[#F4F1EA]/[0.1] bg-[#0B0D11] p-4 sm:grid-cols-4"
+              className="grid grid-cols-2 gap-3 rounded-2xl border border-white/10 bg-[#080F1E] p-4 sm:grid-cols-4"
             >
               {project.plates.map((plate, i) => (
                 <button
@@ -755,17 +620,17 @@ function DotLinkShowcase({
                   type="button"
                   onClick={() => onSelect(i)}
                   data-cursor="VIEW"
-                  className="group flex flex-col overflow-hidden border border-[#F4F1EA]/[0.1] bg-[#07080A] p-1 text-left transition-colors hover:border-[#D4B483]/60"
+                  className="group overflow-hidden rounded-xl border border-white/10 bg-[#0B1224] p-1 transition-all hover:-translate-y-1 hover:border-[#38BDF8]"
                 >
-                  <div className="overflow-hidden bg-white">
+                  <div className="overflow-hidden rounded-lg bg-white">
                     <img
                       src={plate.src}
                       alt={`DotLink — ${plate.label}`}
                       loading="lazy"
-                      className="aspect-[9/19.5] w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                      className="aspect-[9/19.5] w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
-                  <span className="block truncate px-1.5 py-2 text-center font-mono text-[9px] tracking-[0.1em] text-[#9A9890] uppercase transition-colors group-hover:text-[#D4B483]">
+                  <span className="block truncate py-2 text-center font-mono text-[9px] font-semibold uppercase text-slate-300 group-hover:text-[#38BDF8]">
                     {plate.label}
                   </span>
                 </button>
@@ -777,7 +642,6 @@ function DotLinkShowcase({
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.28 }}
             >
               <DotLinkBoard />
             </motion.div>
@@ -792,29 +656,30 @@ export function Projects({ onSelectProject }: ProjectsProps) {
   return (
     <section
       id="projects"
-      className="relative border-b border-[#F4F1EA]/[0.08] py-24 md:py-32"
+      className="relative overflow-hidden bg-[#0E152B] py-20 text-white md:py-28"
     >
-      <div className="mx-auto max-w-[1440px] px-5 md:px-10 lg:px-14">
-        {/* Section Header */}
-        <div className="mb-16 flex flex-wrap items-end justify-between gap-6 border-b border-[#F4F1EA]/[0.08] pb-6 md:mb-20">
+      <div className="bg-grid-navy pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
+
+      <div className="relative z-10 mx-auto max-w-[1440px] px-5 md:px-10 lg:px-14">
+        <div className="mb-14 flex flex-wrap items-end justify-between gap-6 border-b border-white/10 pb-6">
           <div>
-            <p className="font-mono text-[11px] tracking-[0.22em] text-[#D4B483] uppercase">
-              04 / Selected Work
-            </p>
-            <h2 className="mt-2 text-3xl font-medium tracking-[-0.035em] text-[#F4F1EA] md:text-5xl lg:text-6xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.08] px-3.5 py-1 font-mono text-[11px] font-semibold tracking-[0.14em] text-[#38BDF8] uppercase">
+              <Rocket className="h-3.5 w-3.5" />
+              03 · Featured Projects
+            </span>
+            <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-white md:text-5xl lg:text-6xl">
               Software built to{' '}
-              <span className="font-serif font-normal italic text-[#D4B483]">
-                solve real problems.
+              <span className="bg-gradient-to-r from-[#38BDF8] via-[#A78BFA] to-[#FF6B4A] bg-clip-text font-serif font-normal italic text-transparent">
+                make an impact.
               </span>
             </h2>
           </div>
-          <p className="max-w-sm text-sm font-light text-[#9A9890]">
-            Six distinct systems spanning AI/NLP pipelines, no-code analytics, browser IDEs, encrypted mobile vaults, and algorithmic games — each presented with its own interactive layout.
+          <p className="max-w-sm text-sm text-slate-300">
+            Six distinct builds across AI/NLP, analytics, browser IDEs, encrypted mobile vaults, document engines, and puzzle games.
           </p>
         </div>
 
-        {/* Six Bespoke Project Showcases */}
-        <div className="space-y-20 lg:space-y-24">
+        <div className="space-y-10 md:space-y-12">
           {PROJECTS.map((project) => {
             const open = (idx?: number) => onSelectProject(project, idx ?? 0);
             switch (project.layoutVariant) {
