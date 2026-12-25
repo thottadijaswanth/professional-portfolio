@@ -1,8 +1,10 @@
 # Thottadi Jaswanth — Developer Portfolio
 
-A modern, dark editorial personal portfolio website for **Thottadi Jaswanth** — Computer Science undergraduate, software developer, and competitive programmer based in Visakhapatnam, India.
+**Live Site:** [jaswanth-professional-portfolio.onrender.com](https://jaswanth-professional-portfolio.onrender.com)
 
-Built with React, TypeScript, Tailwind CSS v4, Framer Motion, and GSAP, the site showcases six real-world software projects with distinct visual layouts, interactive media previews, a playable DotLink concept board, a filterable gallery of 14 verified certificates, and smooth, accessible animations.
+A minimal, editorial personal portfolio website for **Thottadi Jaswanth** — Computer Science undergraduate, software developer, and competitive programmer based in Visakhapatnam, India.
+
+Built with React, TypeScript, Tailwind CSS v4, and Framer Motion, the site showcases six real-world software projects with alternating editorial layouts, interactive media previews, a playable DotLink concept demo, a single-row infinite horizontal carousel of 14 verified certificates, and subtle, accessible animations.
 
 
 ## Key Features
