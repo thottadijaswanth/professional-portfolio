@@ -4,13 +4,6 @@ A modern, dark editorial personal portfolio website for **Thottadi Jaswanth** â€
 
 Built with React, TypeScript, Tailwind CSS v4, Framer Motion, and GSAP, the site showcases six real-world software projects with distinct visual layouts, interactive media previews, a playable DotLink concept board, a filterable gallery of 14 verified certificates, and smooth, accessible animations.
 
-## Preview
-
-![Portfolio Portrait](public/images/jaswanth-portrait.webp)
-
-| ResumeIQ | DataLens | CompileX |
-| :---: | :---: | :---: |
-| ![ResumeIQ Preview](public/projects/resumeiq/01-landing.webp) | ![DataLens Preview](public/projects/datalens/02-quality-score.webp) | ![CompileX Preview](public/projects/compilex/03-terminal.webp) |
 
 ## Key Features
 
